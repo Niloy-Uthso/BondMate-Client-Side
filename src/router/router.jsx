@@ -5,6 +5,7 @@ import RootLayout from "../layouts/RootLayout";
 import Home from "../pages/home/Home";
 import AuthLayout from "../layouts/AuthLayout";
 import Login from "../pages/Authintication/Login";
+import Register from "../pages/Authintication/Register";
 
 
 
@@ -30,6 +31,10 @@ import Login from "../pages/Authintication/Login";
       {
         path:"login",
         Component:Login
+      },
+      {
+        path:"register",
+        Component:Register
       }
     ]
 
