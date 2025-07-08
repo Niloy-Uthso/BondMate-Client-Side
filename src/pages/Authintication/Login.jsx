@@ -3,6 +3,7 @@ import { useNavigate, useLocation, Link } from "react-router";
 import useAuth from "../../hooks/useAuth";
 import { useState } from "react";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
+import SocialLogin from "./SocialLogin";
 
 const Login = () => {
   const { signinUser } = useAuth();
@@ -82,6 +83,7 @@ const Login = () => {
             Login
           </button>
         </form>
+        <SocialLogin></SocialLogin>
 
         {/* Redirect */}
         <p className="text-sm text-center mt-4">
