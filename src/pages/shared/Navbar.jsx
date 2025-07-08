@@ -1,9 +1,21 @@
 import { useState } from "react";
 import { Link } from "react-router";
 import { FaBars, FaTimes } from "react-icons/fa";
+import useAuth from "../../hooks/useAuth";
+ 
 
-const Navbar = ({ user }) => {
+const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const { user, logOut } = useAuth();
+     
+  console.log(user)
+  const handleLogout = async () => {
+    try {
+      await logOut();
+    } catch (err) {
+      console.error("Logout error:", err);
+    }
+  };
 
   const menuItems = (
     <>
@@ -11,8 +23,19 @@ const Navbar = ({ user }) => {
       <li><Link to="/biodatas">Biodatas</Link></li>
       <li><Link to="/about">About Us</Link></li>
       <li><Link to="/contact">Contact Us</Link></li>
+
       {user ? (
-        <li><Link to="/dashboard">Dashboard</Link></li>
+        <>
+          <li><Link to="/dashboard">Dashboard</Link></li>
+          <li>
+            <button
+              onClick={handleLogout}
+              className="hover:text-red-600 duration-200"
+            >
+              Logout
+            </button>
+          </li>
+        </>
       ) : (
         <li><Link to="/login">Login</Link></li>
       )}
@@ -31,8 +54,18 @@ const Navbar = ({ user }) => {
           </Link>
 
           {/* Desktop Menu */}
-          <ul className="hidden md:flex space-x-6 text-gray-700 font-medium">
+          <ul className="hidden md:flex space-x-6 items-center text-gray-700 font-medium">
             {menuItems}
+
+            {/* Show profile image if user exists */}
+            {user?.photoURL && (
+              <img
+                src={user.photoURL}
+                alt="Profile"
+                className="w-8 h-8 rounded-full  object-cover border-2 border-red-500"
+                title={user.displayName || "User"}
+              />
+            )}
           </ul>
 
           {/* Mobile Menu Toggle */}
@@ -49,6 +82,16 @@ const Navbar = ({ user }) => {
         <div className="md:hidden bg-white border-t border-gray-200">
           <ul className="flex flex-col items-start p-4 gap-3 text-gray-700 font-medium">
             {menuItems}
+
+            {/* Show profile image on mobile */}
+            {user?.photoURL && (
+              <img
+                src={user.photoURL}
+                alt="Profile"
+                className="w-10 h-10 rounded-full border-2 border-red-500 mt-2"
+                title={user.displayName || "User"}
+              />
+            )}
           </ul>
         </div>
       )}

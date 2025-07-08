@@ -1,11 +1,19 @@
 import { useForm } from "react-hook-form";
-import { useContext } from "react";
-import { AuthContext } from "../../providers/AuthProvider";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate, useLocation, Link } from "react-router";
+import useAuth from "../../hooks/useAuth";
+import { useState } from "react";
+import { FaEye, FaEyeSlash } from "react-icons/fa";
+import { updateProfile } from "firebase/auth";
+import SocialLogin from "./SocialLogin";
+ 
 
 const Register = () => {
-  const { register: signup } = useContext(AuthContext);
+  const { createUser } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
+  const from = location.state?.from?.pathname || "/";
+
+  const [showPassword, setShowPassword] = useState(false);
 
   const {
     register,
@@ -14,19 +22,29 @@ const Register = () => {
     formState: { errors },
   } = useForm();
 
-  const onSubmit = async (data) => {
-    try {
-      await signup(data.email, data.password);
-      reset();
-      navigate("/dashboard"); // redirect after registration
-    } catch (err) {
-      console.error(err);
-      alert("Registration failed. Try again.");
-    }
-  };
+ const onSubmit = async (data) => {
+  try {
+    const userCredential = await createUser(data.email, data.password);
+    const user = userCredential.user;
+
+    // Update profile with name and photo
+    await updateProfile(user, {
+      displayName: data.name,
+      photoURL: data.photo, // optional default
+    });
+
+    reset();
+    navigate(from, { replace: true });
+  } catch (err) {
+    console.error(err.message);
+    alert("Registration failed. Try again.");
+  }
+};
+
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-pink-50 to-white px-4">
+    <div className="min-h-screen py-10 flex items-center justify-center bg-gradient-to-br from-pink-50 to-white px-4">
+
       <div className="w-full max-w-md bg-white p-8 shadow-md rounded-md">
         <h2 className="text-2xl font-bold text-center mb-6 text-red-600">Register for BondMate</h2>
 
@@ -53,11 +71,11 @@ const Register = () => {
             {errors.email && <p className="text-red-500 text-sm mt-1">{errors.email.message}</p>}
           </div>
 
-          {/* Password */}
-          <div>
+          {/* Password with Eye Icon */}
+          <div className="relative">
             <label className="block mb-1 font-medium">Password</label>
             <input
-              type="password"
+              type={showPassword ? "text" : "password"}
               {...register("password", {
                 required: "Password is required",
                 minLength: {
@@ -69,9 +87,17 @@ const Register = () => {
                   message: "Password must include one uppercase letter and one digit",
                 },
               })}
-              className="w-full border px-4 py-2 rounded focus:outline-none focus:ring focus:ring-red-200"
+              className="w-full border px-4 py-2 rounded focus:outline-none focus:ring focus:ring-red-200 pr-10"
             />
-            {errors.password && <p className="text-red-500 text-sm mt-1">{errors.password.message}</p>}
+            <span
+              onClick={() => setShowPassword(!showPassword)}
+              className="absolute right-3 top-[38px] text-gray-500 cursor-pointer"
+            >
+              {showPassword ? <FaEyeSlash /> : <FaEye />}
+            </span>
+            {errors.password && (
+              <p className="text-red-500 text-sm mt-1">{errors.password.message}</p>
+            )}
           </div>
 
           {/* Photo URL */}
@@ -92,12 +118,20 @@ const Register = () => {
             Register
           </button>
         </form>
+        <SocialLogin></SocialLogin>
 
+
+        {/* Redirect to login */}
         <p className="text-sm text-center mt-4">
           Already have an account?{" "}
           <Link to="/login" className="text-red-600 hover:underline">
             Login
           </Link>
+        </p>
+
+        {/* Back to Home */}
+        <p className="text-sm text-center mt-2">
+          <Link to="/" className="text-gray-600 hover:underline">← Back to Home</Link>
         </p>
       </div>
     </div>
