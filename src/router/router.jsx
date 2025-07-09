@@ -12,6 +12,7 @@ import DashboardLayout from "../components/DashboardLayout";
 import CreateBiodata from "../pages/dashboard/CreateBiodata";
 import ViewBiodata from "../pages/dashboard/ViewBiodata";
 import BiodatasPage from "../pages/home/BiodatasPage";
+import BiodataDetails from "../pages/BiodataDetails";
 
 
 
@@ -30,6 +31,11 @@ import BiodatasPage from "../pages/home/BiodatasPage";
          path:"/biodatas",
          Component:BiodatasPage
       },
+      
+{
+  path: "/biodata-details/:id",
+  element: <PrivateRoutes><BiodataDetails></BiodataDetails></PrivateRoutes>,
+},
       {
   path: "/dashboard",
   element: (
