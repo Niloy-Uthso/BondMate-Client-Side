@@ -13,6 +13,7 @@ import CreateBiodata from "../pages/dashboard/CreateBiodata";
 import ViewBiodata from "../pages/dashboard/ViewBiodata";
 import BiodatasPage from "../pages/home/BiodatasPage";
 import BiodataDetails from "../pages/BiodataDetails";
+import MyFavourites from "../pages/dashboard/MyFavourites";
 
 
 
@@ -34,7 +35,7 @@ import BiodataDetails from "../pages/BiodataDetails";
       
 {
   path: "/biodata-details/:id",
-  element: <PrivateRoutes><BiodataDetails></BiodataDetails></PrivateRoutes>,
+  element: <PrivateRoutes> <BiodataDetails></BiodataDetails></PrivateRoutes>,
 },
       {
   path: "/dashboard",
@@ -57,7 +58,7 @@ import BiodataDetails from "../pages/BiodataDetails";
       element: <ViewBiodata></ViewBiodata> 
     },
     // { path: "contact-requests", element: <MyContactRequests /> },
-    // { path: "favourites", element: <Favourites /> }
+    { path: "favourites", element: <MyFavourites></MyFavourites> }
   ]
 }
 

@@ -5,10 +5,13 @@ import { useState } from "react";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
 import { updateProfile } from "firebase/auth";
 import SocialLogin from "./SocialLogin";
+import axios from "axios";
+import useAxiosSecure from "../../hooks/useAxiosSecure";
  
 
 const Register = () => {
   const { createUser } = useAuth();
+   const axiosSecure = useAxiosSecure();
   const navigate = useNavigate();
   const location = useLocation();
   const from = location.state?.from?.pathname || "/";
@@ -32,7 +35,9 @@ const Register = () => {
       displayName: data.name,
       photoURL: data.photo, // optional default
     });
-
+         await  axiosSecure.post("/users", {
+      email: user.email
+    });
     reset();
     navigate(from, { replace: true });
   } catch (err) {

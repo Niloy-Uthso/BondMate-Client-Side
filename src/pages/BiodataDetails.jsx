@@ -37,21 +37,20 @@ const BiodataDetails = () => {
     }
   }, [id, axiosSecure]);
 
-  const handleAddToFavourites = async () => {
-    try {
-      const response = await axiosSecure.post("/favourites", {
-        userEmail: user.email,
-        biodataId: biodata._id,
-        biodataName: biodata.name,
-      });
-      if (response.data.insertedId) {
-        Swal.fire("Added!", "Biodata added to your favourites.", "success");
-      }
-    } catch {
-      Swal.fire("Failed", "Couldn't add to favourites", "error");
-    }
-  };
+const handleAddToFavourites = async () => {
+  try {
+    const response = await axiosSecure.patch("/users/add-favourite", {
+      email: user.email,
+      biodataId: biodata.biodataId
+    });
 
+    if (response.data.modifiedCount > 0) {
+      Swal.fire("Added!", "Biodata added to your favourites.", "success");
+    }
+  } catch (error) {
+    Swal.fire("Error", "Failed to add favourite.", "error");
+  }
+};
   const handleRequestContact = () => {
     navigate(`/checkout/${biodata._id}`);
   };
@@ -59,7 +58,7 @@ const BiodataDetails = () => {
   if (!biodata) return <p className="text-center mt-8">Loading biodata...</p>;
 
   return (
-    <div className="max-w-4xl mx-auto p-6 bg-white shadow rounded">
+    <div className="max-w-4xl my-5 mx-auto p-6  bg-white shadow rounded">
       <h2 className="text-2xl font-semibold text-red-600 mb-4 text-center">{biodata.name}'s Biodata</h2>
 
       <div className="grid md:grid-cols-2 gap-4 text-sm">
