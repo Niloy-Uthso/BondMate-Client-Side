@@ -1,21 +1,23 @@
 import { useEffect, useState } from "react";
-// import useAuth from "../../hooks/useAuth";
-import axios from "axios";
-import { Link } from "react-router";
+import { Link } from "react-router"; // ✅ fixed this import
 import useAuth from "../hooks/useAuth";
+import useAxiosSecure from "../hooks/useAxiosSecure";
 
 const BiodataButton = () => {
   const { user } = useAuth();
+  const axiosSecure = useAxiosSecure();
   const [biodataExists, setBiodataExists] = useState(false);
-  const [biodataId, setBiodataId] = useState(null);
 
   useEffect(() => {
     const fetchBiodata = async () => {
       try {
-        const res = await axios.get(`${import.meta.env.VITE_API_URL}/biodata/${user.email}`);
+        const res = await axiosSecure.get(`/biodata/${user.email}`, {
+          headers: {
+            authorization: `Bearer ${localStorage.getItem("access-token")}`,
+          },
+        });
         if (res.data) {
           setBiodataExists(true);
-          setBiodataId(res.data._id); // or whatever id your biodata uses
         }
       } catch (error) {
         setBiodataExists(false);
@@ -23,7 +25,7 @@ const BiodataButton = () => {
     };
 
     if (user?.email) fetchBiodata();
-  }, [user]);
+  }, [user, axiosSecure]);
 
   return (
     <Link

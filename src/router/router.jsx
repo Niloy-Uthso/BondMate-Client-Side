@@ -9,6 +9,9 @@ import Register from "../pages/Authintication/Register";
 import EditBiodata from "../pages/dashboard/EditBiodata";
 import PrivateRoutes from "../routes/PrivateRoutes";
 import DashboardLayout from "../components/DashboardLayout";
+import CreateBiodata from "../pages/dashboard/CreateBiodata";
+import ViewBiodata from "../pages/dashboard/ViewBiodata";
+import BiodatasPage from "../pages/home/BiodatasPage";
 
 
 
@@ -22,6 +25,11 @@ import DashboardLayout from "../components/DashboardLayout";
         index:true,
         Component:Home
       },
+
+      {
+         path:"/biodatas",
+         Component:BiodatasPage
+      },
       {
   path: "/dashboard",
   element: (
@@ -30,15 +38,18 @@ import DashboardLayout from "../components/DashboardLayout";
     </PrivateRoutes>
   ),
   children: [
-//     {
-//   path: "create",
-//   element: <CreateBiodata /> // same form, just no prefilled data
-// },
+    {
+  path: "create",
+  element: <CreateBiodata></CreateBiodata> // 
+},
 {
   path: "edit",
-  element: <EditBiodata></EditBiodata> // fetch biodata and allow editing
-}
-    // { path: "view", element: <ViewBiodata /> },
+  element:  <EditBiodata></EditBiodata>
+},
+    {
+       path: "view", 
+      element: <ViewBiodata></ViewBiodata> 
+    },
     // { path: "contact-requests", element: <MyContactRequests /> },
     // { path: "favourites", element: <Favourites /> }
   ]
