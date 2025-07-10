@@ -31,25 +31,44 @@ const ViewBiodata = () => {
   }, [user?.email, axiosSecure]);
 
   const handleMakePremiumRequest = async () => {
-    const result = await Swal.fire({
-      title: "Make Premium?",
-      text: "Are you sure you want to make your biodata premium?",
-      icon: "question",
-      showCancelButton: true,
-      confirmButtonText: "Yes, request premium!",
-    });
+  const result = await Swal.fire({
+    title: "Make Premium?",
+    text: "Are you sure you want to request premium status?",
+    icon: "question",
+    showCancelButton: true,
+    confirmButtonText: "Yes, request premium!",
+  });
 
-    if (result.isConfirmed) {
-      try {
-        const res = await axiosSecure.patch(`/premium-request/${biodata._id}`);
-        if (res.data.modifiedCount > 0) {
-          Swal.fire("Requested!", "Your request for premium has been sent.", "success");
-        }
-      } catch (err) {
+  if (result.isConfirmed) {
+    try {
+      const res = await axiosSecure.post("/premium-request", {
+        name: biodata.name,
+        email: biodata.email,
+        biodataId: biodata.biodataId
+      });
+
+      if (res.data.alreadyRequested) {
+        Swal.fire(
+          "Already Requested!",
+          "You have already requested premium. Please wait for admin approval.",
+          "info"
+        );
+      } else if (res.data.insertedId) {
+        Swal.fire(
+          "Requested!",
+          "Your request for premium has been sent.",
+          "success"
+        );
+      } else {
         Swal.fire("Failed", "Something went wrong.", "error");
       }
+
+    } catch (err) {
+      console.error(err);
+      Swal.fire("Failed", "Server error. Try again later.", "error");
     }
-  };
+  }
+};
 
   const handleDeleteBiodata = async () => {
     const result = await Swal.fire({

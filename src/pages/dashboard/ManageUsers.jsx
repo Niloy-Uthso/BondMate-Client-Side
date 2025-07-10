@@ -5,22 +5,31 @@ import Swal from "sweetalert2";
 const ManageUsers = () => {
   const axiosSecure = useAxiosSecure();
   const [users, setUsers] = useState([]);
+  const [premiumRequests, setPremiumRequests] = useState([]);
   const [searchTerm, setSearchTerm] = useState("");
 
-  // Load all users + biodata details for name
+  // Load all users + biodata details + premium requests
   const fetchUsers = async () => {
     try {
-      const usersRes = await axiosSecure.get("/users");
-      const biodatasRes = await axiosSecure.get("/biodatas");
-      const biodatas = biodatasRes.data;
+      const [usersRes, biodatasRes, premiumReqsRes] = await Promise.all([
+        axiosSecure.get("/users"),
+        axiosSecure.get("/biodatas"),
+        axiosSecure.get("/premium-requests"),
+      ]);
 
-      // Merge user info with name from biodata
+      const biodatas = biodatasRes.data;
+      const premiumReqs = premiumReqsRes.data;
+
+      setPremiumRequests(premiumReqs);
+
+      // Merge user with biodata + mark if has requested premium
       const merged = usersRes.data.map((user) => {
-        const biodata = biodatas.find(b => b.email === user.email);
+        const biodata = biodatas.find((b) => b.email === user.email);
+        const hasRequested = premiumReqs.find((req) => req.email === user.email);
         return {
           ...user,
           name: biodata ? biodata.name : "N/A",
-          requestedPremium: biodata ? biodata.premiumRole === "requested" : false,
+          requestedPremium: !!hasRequested,
         };
       });
 
@@ -47,21 +56,26 @@ const ManageUsers = () => {
     }
   };
 
-  // Make Premium
+  // Make Premium & remove request
   const handleMakePremium = async (email) => {
     try {
+      // ✅ 1) Update premiumRole in both collections
       await axiosSecure.patch(`/users/${email}/premium`, { premiumRole: "yes" });
       await axiosSecure.patch(`/biodatas/${email}/premium`, { premiumRole: "yes" });
 
-      Swal.fire("Updated!", "User biodata upgraded to premium.", "success");
+      // ✅ 2) Remove from premiumrequest collection
+      await axiosSecure.delete(`/premium-requests/${email}`);
+
+      Swal.fire("User biodata upgraded to premium.", "success");
+
       fetchUsers();
     } catch {
       Swal.fire("Error", "Failed to update.", "error");
     }
   };
 
-  // Filtered Users
-  const filteredUsers = users.filter(user =>
+  // Filtered by search
+  const filteredUsers = users.filter((user) =>
     user.name.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
@@ -80,7 +94,7 @@ const ManageUsers = () => {
         onChange={(e) => setSearchTerm(e.target.value)}
       />
 
-      {/* Users Table */}
+      {/* Table */}
       <table className="min-w-full border border-gray-300">
         <thead className="bg-gray-100">
           <tr>
@@ -103,6 +117,16 @@ const ManageUsers = () => {
                     Make Admin
                   </button>
                 )}
+
+                  {user.role === "admin" && (
+                  <button
+                    
+                    className="bg-blue-600 text-white px-3 py-1 rounded hover:bg-blue-700 text-sm"
+                  >
+                     Admin
+                  </button>
+                )}
+
                 {user.requestedPremium && user.premiumRole !== "yes" && (
                   <button
                     onClick={() => handleMakePremium(user.email)}

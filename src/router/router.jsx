@@ -19,6 +19,7 @@ import Payment from "../components/Payment";
 import MyContactRequest from "../pages/dashboard/MyContactRequest";
 import AdminDashboard from "../pages/dashboard/AdminDashboard";
 import ManageUsers from "../pages/dashboard/ManageUsers";
+import ApprovedPremium from "../pages/dashboard/ApprovedPremium";
 
 
 
@@ -90,6 +91,10 @@ export const router = createBrowserRouter([
           {
             path:"manage",
             element: <ManageUsers></ManageUsers>
+          },
+          {
+            path:"approvedPremium",
+            element:<ApprovedPremium></ApprovedPremium>
           }
         ]
       },

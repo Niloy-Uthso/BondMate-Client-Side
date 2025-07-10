@@ -26,7 +26,7 @@ const DashboardLayout = () => {
   };
 
   return (
-    <div className="flex h-screen overflow-hidden">
+    <div className="flex h-screen  overflow-hidden">
       {/* Sidebar */}
       <aside
         className={`bg-red-600 text-white w-64 p-4 space-y-4 fixed md:static top-0 left-0 h-full z-40 transform ${
