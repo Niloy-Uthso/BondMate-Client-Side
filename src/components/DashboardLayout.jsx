@@ -1,13 +1,25 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link, Outlet } from "react-router";
 import { FaBars, FaTimes } from "react-icons/fa";
 import useAuth from "../hooks/useAuth";
-// import useBiodataStatus from "../hooks/useBiodataStatus";
+import useAxiosSecure from "../hooks/useAxiosSecure";
 
 const DashboardLayout = () => {
-  const { logOut } = useAuth();
+  const { user, logOut } = useAuth();
+  const axiosSecure = useAxiosSecure();
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  // const { biodataExists, isLoading } = useBiodataStatus();
+  const [isAdmin, setIsAdmin] = useState(false);
+
+  // Get user role
+  useEffect(() => {
+    const fetchRole = async () => {
+      if (user?.email) {
+        const res = await axiosSecure.get(`/users/${user.email}`);
+        setIsAdmin(res.data.role === "admin");
+      }
+    };
+    fetchRole();
+  }, [user, axiosSecure]);
 
   const handleLogout = async () => {
     await logOut();
@@ -21,23 +33,46 @@ const DashboardLayout = () => {
           sidebarOpen ? "translate-x-0" : "-translate-x-full"
         } transition-transform duration-200 md:translate-x-0`}
       >
-        <h2 className="text-2xl font-bold mb-6">User Dashboard</h2>
+        <h2 className="text-2xl font-bold mb-6">
+          {isAdmin ? "Admin" : "User Dashboard"}
+        </h2>
+
         <nav className="space-y-4">
-          <Link to="/dashboard/create" className="block hover:bg-red-700 px-3 py-2 rounded">
-            Create Biodata
-          </Link>
-          <Link to="/dashboard/edit" className="block hover:bg-red-700 px-3 py-2 rounded">
-            Edit Biodata
-          </Link>
-          <Link to="/dashboard/view" className="block hover:bg-red-700 px-3 py-2 rounded">
-            View Biodata
-          </Link>
-          <Link to="/dashboard/contact-requests" className="block hover:bg-red-700 px-3 py-2 rounded">
-            My Contact Request
-          </Link>
-          <Link to="/dashboard/favourites" className="block hover:bg-red-700 px-3 py-2 rounded">
-            Favourites
-          </Link>
+          {isAdmin ? (
+            <>
+              <Link to="/dashboard/admin" className="block hover:bg-red-700 px-3 py-2 rounded">
+                Admin Dashboard
+              </Link>
+              <Link to="/dashboard/manage" className="block hover:bg-red-700 px-3 py-2 rounded">
+                Manage Users
+              </Link>
+              <Link to="/dashboard/approvedPremium" className="block hover:bg-red-700 px-3 py-2 rounded">
+                Approved Premium
+              </Link>
+              <Link to="/dashboard/approvedContactRequest" className="block hover:bg-red-700 px-3 py-2 rounded">
+                Approved Contact Request
+              </Link>
+            </>
+          ) : (
+            <>
+              <Link to="/dashboard/create" className="block hover:bg-red-700 px-3 py-2 rounded">
+                Create Biodata
+              </Link>
+              <Link to="/dashboard/edit" className="block hover:bg-red-700 px-3 py-2 rounded">
+                Edit Biodata
+              </Link>
+              <Link to="/dashboard/view" className="block hover:bg-red-700 px-3 py-2 rounded">
+                View Biodata
+              </Link>
+              <Link to="/dashboard/contact-requests" className="block hover:bg-red-700 px-3 py-2 rounded">
+                My Contact Request
+              </Link>
+              <Link to="/dashboard/favourites" className="block hover:bg-red-700 px-3 py-2 rounded">
+                Favourites
+              </Link>
+            </>
+          )}
+
           <button
             onClick={handleLogout}
             className="w-full text-left hover:bg-red-700 px-3 py-2 rounded"
@@ -50,7 +85,9 @@ const DashboardLayout = () => {
       {/* Main Content */}
       <div className="flex-1 md:ml-64 bg-gray-50 min-h-screen overflow-y-auto">
         <div className="md:hidden p-4 bg-white border-b shadow-sm flex justify-between items-center sticky top-0 z-50">
-          <h2 className="text-xl font-semibold text-red-600">Dashboard</h2>
+          <h2 className="text-xl font-semibold text-red-600">
+            {isAdmin ? "Admin Dashboard" : "Dashboard"}
+          </h2>
           <button onClick={() => setSidebarOpen(!sidebarOpen)} className="text-2xl text-red-600">
             {sidebarOpen ? <FaTimes /> : <FaBars />}
           </button>
