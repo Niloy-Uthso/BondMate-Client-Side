@@ -58,14 +58,14 @@ const Navbar = () => {
             {menuItems}
 
             {/* Show profile image if user exists */}
-            {user?.photoURL && (
-              <img
-                src={user.photoURL}
-                alt="Profile"
-                className="w-8 h-8 rounded-full  object-cover border-2 border-red-500"
-                title={user.displayName || "User"}
-              />
-            )}
+           {user?.photoURL && (
+  <img
+    src={user.photoURL}
+    alt="Profile"
+    className="w-8 h-8 rounded-full object-cover border-2 border-red-500"
+    title={`${user.displayName || "User"} | ${user.email || ""}`}
+  />
+)}
           </ul>
 
           {/* Mobile Menu Toggle */}

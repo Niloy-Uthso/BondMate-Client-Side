@@ -14,6 +14,9 @@ import ViewBiodata from "../pages/dashboard/ViewBiodata";
 import BiodatasPage from "../pages/home/BiodatasPage";
 import BiodataDetails from "../pages/BiodataDetails";
 import MyFavourites from "../pages/dashboard/MyFavourites";
+import Checkout from "../pages/Checkout";
+import Payment from "../components/Payment";
+import MyContactRequest from "../pages/dashboard/MyContactRequest";
 
 
 
@@ -37,6 +40,17 @@ import MyFavourites from "../pages/dashboard/MyFavourites";
   path: "/biodata-details/:id",
   element: <PrivateRoutes> <BiodataDetails></BiodataDetails></PrivateRoutes>,
 },
+
+{
+      path:"/checkout/:biodataId",
+  element:(
+
+     <PrivateRoutes>
+         <Payment></Payment>
+    </PrivateRoutes>
+
+  )
+},
       {
   path: "/dashboard",
   element: (
@@ -57,7 +71,7 @@ import MyFavourites from "../pages/dashboard/MyFavourites";
        path: "view", 
       element: <ViewBiodata></ViewBiodata> 
     },
-    // { path: "contact-requests", element: <MyContactRequests /> },
+    { path: "contact-requests", element: <MyContactRequest></MyContactRequest> },
     { path: "favourites", element: <MyFavourites></MyFavourites> }
   ]
 }
