@@ -21,6 +21,8 @@ import AdminDashboard from "../pages/dashboard/AdminDashboard";
 import ManageUsers from "../pages/dashboard/ManageUsers";
 import ApprovedPremium from "../pages/dashboard/ApprovedPremium";
 import ApprovedContactRequest from "../pages/dashboard/ApprovedContactRequest";
+import AdminRoute from "../routes/AdminRoute";
+import NormalUserRoute from "../routes/NormalUserRoute";
 
 
 
@@ -47,59 +49,59 @@ export const router = createBrowserRouter([
 
       {
         path: "/checkout/:biodataId",
-        element: (
+        element: 
 
           <PrivateRoutes>
             <Payment></Payment>
           </PrivateRoutes>
 
-        )
+        
       },
       {
         path: "/dashboard",
-        element: (
+        element: 
           <PrivateRoutes>
             <DashboardLayout></DashboardLayout>
           </PrivateRoutes>
-        ),
+        ,
         children: [
           {
             path: "create",
-            element: <CreateBiodata></CreateBiodata> // 
+            element: <NormalUserRoute><CreateBiodata></CreateBiodata></NormalUserRoute>   
           },
           {
             path: "edit",
-            element: <EditBiodata></EditBiodata>
+            element: <NormalUserRoute><EditBiodata></EditBiodata></NormalUserRoute>
           },
           {
             path: "view",
-            element: <ViewBiodata></ViewBiodata>
+            element: <NormalUserRoute><ViewBiodata></ViewBiodata></NormalUserRoute>
           },
           {
             path: "contact-requests",
-            element: <MyContactRequest></MyContactRequest>
+            element: <NormalUserRoute><MyContactRequest></MyContactRequest></NormalUserRoute>
           },
           {
             path: "favourites",
-            element: <MyFavourites></MyFavourites>
+            element: <NormalUserRoute><MyFavourites></MyFavourites></NormalUserRoute>
           },
           {
 
             path: "admin",
-            element: <AdminDashboard></AdminDashboard>
+            element: <AdminRoute><AdminDashboard></AdminDashboard></AdminRoute>
           
           },
           {
             path:"manage",
-            element: <ManageUsers></ManageUsers>
+            element:  <AdminRoute><ManageUsers></ManageUsers></AdminRoute>
           },
           {
             path:"approvedPremium",
-            element:<ApprovedPremium></ApprovedPremium>
+            element:<AdminRoute><ApprovedPremium></ApprovedPremium> </AdminRoute>
           },
           {
             path:"approvedContactRequest",
-            element: <ApprovedContactRequest></ApprovedContactRequest>
+            element: <AdminRoute><ApprovedContactRequest></ApprovedContactRequest></AdminRoute>
           }
         ]
       },

@@ -81,7 +81,9 @@ const BiodataDetails = () => {
     navigate(`/checkout/${biodata._id}`);
   };
 
-  if (!biodata) return <p className="text-center mt-8">Loading biodata...</p>;
+  if (!biodata) 
+    
+    return <p className="text-center mt-8">Loading biodata...</p>;
 
   return (
     <div className="max-w-4xl my-5 mx-auto p-6 bg-white shadow rounded">
