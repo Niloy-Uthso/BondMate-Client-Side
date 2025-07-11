@@ -9,13 +9,27 @@ const MyContactRequest = () => {
   const [requests, setRequests] = useState([]);
   const [loading, setLoading] = useState(true);
 
+  // Load requestedbio IDs + biodata details
   useEffect(() => {
     const fetchRequests = async () => {
       try {
-        const res = await axiosSecure.get(`/contact-requests/${user.email}`);
-        setRequests(res.data);
+        const userRes = await axiosSecure.get(`/users/${user.email}`);
+        const requestedBioIds = userRes.data.requestedbio;
+
+        if (!requestedBioIds.length) {
+          setRequests([]);
+          setLoading(false);
+          return;
+        }
+
+        const biodataRes = await axiosSecure.get(
+          `/biodata-by-ids?ids=${requestedBioIds.join(",")}`
+        );
+        const biodatas = biodataRes.data;
+
+        setRequests(biodatas);
       } catch (err) {
-        console.error("Failed to load contact requests:", err);
+        console.error("Failed to load requests:", err);
       } finally {
         setLoading(false);
       }
@@ -24,12 +38,12 @@ const MyContactRequest = () => {
     if (user?.email) {
       fetchRequests();
     }
-  }, [user, axiosSecure]);
+  }, [user?.email, axiosSecure]);
 
-  const handleDelete = async (id) => {
+  const handleDelete = async (biodataId) => {
     const result = await Swal.fire({
       title: "Delete Request?",
-      text: "Are you sure you want to delete this contact request?",
+      text: "Are you sure you want to delete this request?",
       icon: "warning",
       showCancelButton: true,
       confirmButtonColor: "#d33",
@@ -38,13 +52,24 @@ const MyContactRequest = () => {
 
     if (result.isConfirmed) {
       try {
-        const res = await axiosSecure.delete(`/contact-requests/${id}`);
-        if (res.data.deletedCount > 0) {
-          setRequests((prev) => prev.filter((req) => req._id !== id));
-          Swal.fire("Deleted!", "Contact request deleted.", "success");
-        }
+        // 1️⃣ Remove biodataId from requestedbio array
+        await axiosSecure.patch(`/users/${user.email}/requestedbio/remove`, {
+          biodataId,
+        });
+
+        // 2️⃣ Remove contact request entry
+        await axiosSecure.delete(
+          `/contact-requests/user/${user.email}/biodata/${biodataId}`
+        );
+
+        // 3️⃣ Update UI
+        setRequests((prev) =>
+          prev.filter((req) => req.biodataId !== biodataId)
+        );
+
+        Swal.fire("Deleted!", "Your request has been deleted.", "success");
       } catch {
-        Swal.fire("Error", "Failed to delete contact request.", "error");
+        Swal.fire("Error", "Failed to delete.", "error");
       }
     }
   };
@@ -54,7 +79,7 @@ const MyContactRequest = () => {
   if (requests.length === 0) {
     return (
       <p className="text-center mt-10 text-gray-600">
-        No contact requests yet.
+        You have not requested any biodata contacts yet.
       </p>
     );
   }
@@ -77,37 +102,36 @@ const MyContactRequest = () => {
           </tr>
         </thead>
         <tbody>
-          {requests.map((req) => (
-            <tr key={req._id} className="hover:bg-gray-50">
-              <td className="border p-2">{req.requestedbioname}</td>
-              <td className="border p-2">{req.biodataId}</td>
-              <td className="border p-2">
-                {req.status === "approved" ? (
-                  <span className="text-green-600 font-semibold">
-                    Approved
-                  </span>
-                ) : (
-                  <span className="text-yellow-600 font-semibold">
-                    Pending
-                  </span>
-                )}
-              </td>
-              <td className="border p-2">
-                {req.status === "approved" ? req.mobileNo : "N/A"}
-              </td>
-              <td className="border p-2">
-                {req.status === "approved" ? req.contactEmail : "N/A"}
-              </td>
-              <td className="border p-2">
-                <button
-                  onClick={() => handleDelete(req._id)}
-                  className="bg-red-600 text-white px-3 py-1 rounded hover:bg-red-700 transition"
-                >
-                  Delete
-                </button>
-              </td>
-            </tr>
-          ))}
+          {requests.map((req) => {
+            const hasAccess = req.whoHasContactAccess.includes(user.email);
+            return (
+              <tr key={req._id} className="hover:bg-gray-50">
+                <td className="border p-2">{req.name}</td>
+                <td className="border p-2">{req.biodataId}</td>
+                <td className="border p-2">
+                  {hasAccess ? (
+                    <span className="text-green-600 font-semibold">
+                      Approved
+                    </span>
+                  ) : (
+                    <span className="text-yellow-600 font-semibold">
+                      Pending
+                    </span>
+                  )}
+                </td>
+                <td className="border p-2">{hasAccess ? req.mobile : "N/A"}</td>
+                <td className="border p-2">{hasAccess ? req.email : "N/A"}</td>
+                <td className="border p-2">
+                  <button
+                    onClick={() => handleDelete(req.biodataId)}
+                    className="bg-red-600 text-white px-3 py-1 rounded hover:bg-red-700 transition"
+                  >
+                    Delete
+                  </button>
+                </td>
+              </tr>
+            );
+          })}
         </tbody>
       </table>
     </div>
