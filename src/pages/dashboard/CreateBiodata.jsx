@@ -51,7 +51,8 @@ const CreateBiodata = () => {
         ...data,
         email: user?.email,
         role: "normal",
-        premiumRole:"no"
+        premiumRole:"no",
+         whoHasContactAccess: []
       });
 
       if (res.data.insertedId) {

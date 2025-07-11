@@ -20,6 +20,7 @@ import MyContactRequest from "../pages/dashboard/MyContactRequest";
 import AdminDashboard from "../pages/dashboard/AdminDashboard";
 import ManageUsers from "../pages/dashboard/ManageUsers";
 import ApprovedPremium from "../pages/dashboard/ApprovedPremium";
+import ApprovedContactRequest from "../pages/dashboard/ApprovedContactRequest";
 
 
 
@@ -95,6 +96,10 @@ export const router = createBrowserRouter([
           {
             path:"approvedPremium",
             element:<ApprovedPremium></ApprovedPremium>
+          },
+          {
+            path:"approvedContactRequest",
+            element: <ApprovedContactRequest></ApprovedContactRequest>
           }
         ]
       },
