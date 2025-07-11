@@ -99,6 +99,13 @@ useEffect(() => {
   status: "pending",
   requestedbioname: biodata.name
 });
+
+await axiosSecure.patch(`/users/request-biodata/${user.email}`, {
+  biodataId: biodata.biodataId,
+});
+
+
+
   }
 
   setProcessing(false);

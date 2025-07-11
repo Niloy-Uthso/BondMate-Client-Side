@@ -1,7 +1,5 @@
 import React, { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router";
-
-
 import Swal from "sweetalert2";
 import useAxiosSecure from "../hooks/useAxiosSecure";
 import useAuth from "../hooks/useAuth";
@@ -14,43 +12,71 @@ const BiodataDetails = () => {
 
   const [biodata, setBiodata] = useState(null);
   const [similar, setSimilar] = useState([]);
-  const [isPremium, setIsPremium] = useState(false);
+  const [canViewContact, setCanViewContact] = useState(false);
+  const [isOwner, setIsOwner] = useState(false);
 
+  // Fetch user role & premiumRole to determine if they can see contact info
   useEffect(() => {
-    // Fetch current user's role to determine if they're premium
-    axiosSecure.get(`/user-role?email=${user?.email}`).then((res) => {
-      if (res.data.role === "premium") {
-        setIsPremium(true);
+    const checkAccess = async () => {
+      if (!user?.email) return;
+
+      try {
+        const userRes = await axiosSecure.get(`/user-role?email=${user.email}`);
+        const userRole = userRes.data.role;
+        const userPremiumRole = userRes.data.premiumRole;
+
+        if (id) {
+          const bioRes = await axiosSecure.get(`/biodata/${id}`);
+          const bio = bioRes.data;
+          setBiodata(bio);
+
+          // If the user owns this biodata
+          if (bio.email === user.email) {
+            setIsOwner(true);
+            setCanViewContact(true); // owner always can see
+            return;
+          }
+
+          // If admin or premium
+          if (userRole === "admin" || userPremiumRole === "yes") {
+            setCanViewContact(true);
+            return;
+          }
+
+          // If user is in whoHasContactAccess
+          if (bio.whoHasContactAccess?.includes(user.email)) {
+            setCanViewContact(true);
+          }
+
+          // Get similar biodatas
+          const similarRes = await axiosSecure.get(
+            `/similarbiodatas?type=${bio.biodataType}&exclude=${id}&limit=3`
+          );
+          setSimilar(similarRes.data);
+        }
+      } catch (err) {
+        console.error(err);
       }
-    });
-  }, [user?.email, axiosSecure]);
+    };
 
-  useEffect(() => {
-    if (id) {
-      axiosSecure.get(`/biodata/${id}`).then((res) => {
-        setBiodata(res.data);
-        // Fetch similar biodatas
-        axiosSecure
-          .get(`/biodatas?type=${res.data.biodataType}&exclude=${id}&limit=3`)
-          .then((result) => setSimilar(result.data));
+    checkAccess();
+  }, [user?.email, id, axiosSecure]);
+
+  const handleAddToFavourites = async () => {
+    try {
+      const response = await axiosSecure.patch("/users/add-favourite", {
+        email: user.email,
+        biodataId: biodata.biodataId,
       });
-    }
-  }, [id, axiosSecure]);
 
-const handleAddToFavourites = async () => {
-  try {
-    const response = await axiosSecure.patch("/users/add-favourite", {
-      email: user.email,
-      biodataId: biodata.biodataId
-    });
-
-    if (response.data.modifiedCount > 0) {
-      Swal.fire("Added!", "Biodata added to your favourites.", "success");
+      if (response.data.modifiedCount > 0) {
+        Swal.fire("Added!", "Biodata added to your favourites.", "success");
+      }
+    } catch (error) {
+      Swal.fire("Error", "Failed to add favourite.", "error");
     }
-  } catch (error) {
-    Swal.fire("Error", "Failed to add favourite.", "error");
-  }
-};
+  };
+
   const handleRequestContact = () => {
     navigate(`/checkout/${biodata._id}`);
   };
@@ -58,11 +84,17 @@ const handleAddToFavourites = async () => {
   if (!biodata) return <p className="text-center mt-8">Loading biodata...</p>;
 
   return (
-    <div className="max-w-4xl my-5 mx-auto p-6  bg-white shadow rounded">
-      <h2 className="text-2xl font-semibold text-red-600 mb-4 text-center">{biodata.name}'s Biodata</h2>
+    <div className="max-w-4xl my-5 mx-auto p-6 bg-white shadow rounded">
+      <h2 className="text-2xl font-semibold text-red-600 mb-4 text-center">
+        {biodata.name}'s Biodata
+      </h2>
 
       <div className="grid md:grid-cols-2 gap-4 text-sm">
-        <img src={biodata.image} alt="Profile" className="w-40 h-40 rounded object-cover border" />
+        <img
+          src={biodata.image}
+          alt="Profile"
+          className="w-40 h-40 rounded object-cover border"
+        />
         <div><strong>Biodata Type:</strong> {biodata.biodataType}</div>
         <div><strong>Date of Birth:</strong> {biodata.dob}</div>
         <div><strong>Height:</strong> {biodata.height}</div>
@@ -78,35 +110,43 @@ const handleAddToFavourites = async () => {
         <div><strong>Expected Partner Height:</strong> {biodata.partnerHeight}</div>
         <div><strong>Expected Partner Weight:</strong> {biodata.partnerWeight}</div>
 
-        {isPremium ? (
+        {canViewContact ? (
           <>
             <div><strong>Contact Email:</strong> {biodata.email}</div>
             <div><strong>Mobile:</strong> {biodata.mobile}</div>
           </>
         ) : (
           <div className="text-red-500 italic col-span-2">
-            *Only premium members can view contact information
+            *You do not have access to contact information
           </div>
         )}
       </div>
 
-      <div className="flex flex-col sm:flex-row gap-4 mt-6">
-        <button
-          onClick={handleAddToFavourites}
-          className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition"
-        >
-          Add to Favourites
-        </button>
-
-        {!isPremium && (
+      {!isOwner && (
+        <div className="flex flex-col sm:flex-row gap-4 mt-6">
           <button
-            onClick={handleRequestContact}
-            className="bg-yellow-500 text-white px-4 py-2 rounded hover:bg-yellow-600 transition"
+            onClick={handleAddToFavourites}
+            className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition"
           >
-            Request Contact Information
+            Add to Favourites
           </button>
-        )}
-      </div>
+
+          {!canViewContact && (
+            <button
+              onClick={handleRequestContact}
+              className="bg-yellow-500 text-white px-4 py-2 rounded hover:bg-yellow-600 transition"
+            >
+              Request Contact Information
+            </button>
+          )}
+        </div>
+      )}
+
+      {isOwner && (
+        <div className="mt-6 text-green-600 font-semibold">
+          This is your own biodata.
+        </div>
+      )}
 
       {/* Similar biodata section */}
       <div className="mt-10">
