@@ -16,6 +16,7 @@ const ViewBiodata = () => {
       setLoading(true);
       try {
         const res = await axiosSecure.get(`/biodata-by-email?email=${user?.email}`);
+        
         setBiodata(res.data || null);
       } catch (err) {
         console.error("Failed to load biodata", err);
