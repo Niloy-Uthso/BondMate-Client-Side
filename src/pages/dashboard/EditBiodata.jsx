@@ -5,7 +5,7 @@ import useAxiosSecure from "../../hooks/useAxiosSecure";
 import toast from "react-hot-toast";
 
 const EditBiodata = () => {
-  const { user } = useAuth();
+  const { user ,loading} = useAuth();
   const axiosSecure = useAxiosSecure();
   const [biodata, setBiodata] = useState(null);
   const {
@@ -17,16 +17,20 @@ const EditBiodata = () => {
 
   // ✅ Fetch biodata once on mount
   useEffect(() => {
-    const fetchBiodata = async () => {
-      try {
-        const res = await axiosSecure.get(`/biodata-by-email?email=${user?.email}`);
-        setBiodata(res.data);
-      } catch (error) {
-        toast.error("Failed to load biodata");
-      }
-    };
-    if (user?.email) fetchBiodata();
-  }, [user, axiosSecure]);
+  if (!user?.email || loading) return;
+
+  const fetchBiodata = async () => {
+    try {
+      const res = await axiosSecure.get(`/biodata-by-email?email=${user.email}`);
+      setBiodata(res.data);
+    } catch (error) {
+      toast.error("Failed to load biodata");
+    }
+  };
+
+  fetchBiodata();
+}, [user?.email, loading, axiosSecure]);
+
 
   const onSubmit = async (data) => {
     try {

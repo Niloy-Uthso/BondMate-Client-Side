@@ -4,6 +4,7 @@ import useAuth from "../../hooks/useAuth";
 import { useState } from "react";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
 import SocialLogin from "./SocialLogin";
+import toast from "react-hot-toast";
 
 const Login = () => {
   const { signinUser } = useAuth();
@@ -25,7 +26,8 @@ const Login = () => {
       navigate(from, { replace: true }); // Redirect based on previous location or home
     } catch (err) {
       console.error(err.message);
-      alert("Login failed. Please check credentials.");
+      toast.error("Login failed. Please check credentials.")
+    // alert("Login failed. Please check credentials.");
     }
   };
 

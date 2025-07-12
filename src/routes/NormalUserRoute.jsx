@@ -1,4 +1,3 @@
-// src/routes/NormalUserRoute.jsx
 import React, { useEffect, useState } from "react";
 import { Navigate } from "react-router";
 import { ClipLoader } from "react-spinners";
@@ -8,27 +7,26 @@ import useAxiosSecure from "../hooks/useAxiosSecure";
 const NormalUserRoute = ({ children }) => {
   const { user, loading } = useAuth();
   const axiosSecure = useAxiosSecure();
-  const [isNormalUser, setIsNormalUser] = useState(false);
   const [checking, setChecking] = useState(true);
+  const [isNormalUser, setIsNormalUser] = useState(false);
 
   useEffect(() => {
-    const checkUserRole = async () => {
+    const verifyNormalUser = async () => {
       if (user?.email) {
         try {
           const res = await axiosSecure.get(`/user-role?email=${user.email}`);
-          // Allow if NOT admin
-          setIsNormalUser(res.data.role !== "admin");
+          if (res.data.role !== "admin") {
+            // role is NOT admin → normal user allowed
+            setIsNormalUser(true);
+          }
         } catch (err) {
           console.error(err);
-        } finally {
-          setChecking(false);
         }
-      } else {
-        setChecking(false);
       }
+      setChecking(false);
     };
 
-    checkUserRole();
+    verifyNormalUser();
   }, [user?.email, axiosSecure]);
 
   if (loading || checking) {
@@ -39,9 +37,12 @@ const NormalUserRoute = ({ children }) => {
     );
   }
 
-  if (!user || !isNormalUser) {
-    // If no user or if admin, send to login or dashboard
+  if (!user) {
     return <Navigate to="/login" replace />;
+  }
+
+  if (!isNormalUser) {
+    return <Navigate to="/" replace />;
   }
 
   return children;

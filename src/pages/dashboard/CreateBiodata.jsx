@@ -30,7 +30,7 @@ const CreateBiodata = () => {
           setHasBiodata(false); // No biodata found
         } else {
           console.error("Error checking biodata:", error);
-          toast.error("Failed to check biodata status.");
+          // toast.error("Failed to check biodata status.");
           setHasBiodata(false); // fallback to show form
         }
       }

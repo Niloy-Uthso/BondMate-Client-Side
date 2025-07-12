@@ -46,8 +46,13 @@ const BiodatasPage = () => {
     }
   };
 
+  console.log(isError)
   if (isLoading) return <p className="text-center mt-10">Loading biodatas...</p>;
-  if (isError) return <p className="text-center mt-10 text-red-600">Failed to load biodatas.</p>;
+  if (isError) 
+    return 
+  <p className="text-center mt-10 text-red-600">Failed to load biodatas.</p>;
+  
+   
 
   return (
     <div className="flex flex-col md:flex-row p-6 max-w-7xl mx-auto gap-6">

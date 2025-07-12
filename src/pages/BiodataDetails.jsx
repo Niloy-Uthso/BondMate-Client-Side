@@ -17,6 +17,8 @@ const BiodataDetails = () => {
 
   // Fetch user role & premiumRole to determine if they can see contact info
   useEffect(() => {
+     setCanViewContact(false);
+  setIsOwner(false);
     const checkAccess = async () => {
       if (!user?.email) return;
 
