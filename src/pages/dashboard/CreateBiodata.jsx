@@ -125,22 +125,22 @@ const CreateBiodata = () => {
 
         <div>
           <label className="block mb-1 font-medium">Height</label>
-          <select {...register("height", { required: true })} className="w-full border p-2 rounded">
-            <option value="">Select</option>
+          <input {...register("height", { required: true })} placeholder="for example 5'5" className="w-full border p-2 rounded"/>
+            {/* <option value="">Select</option>
             <option value="5'0">5'0</option>
             <option value="5'5">5'5</option>
             <option value="6'0">6'0</option>
-          </select>
+          </select> */}
         </div>
 
         <div>
           <label className="block mb-1 font-medium">Weight (kg)</label>
-          <select {...register("weight", { required: true })} className="w-full border p-2 rounded">
-            <option value="">Select</option>
+          <input {...register("weight", { required: true })} className="w-full border p-2 rounded"/>
+            {/* <option value="">Select</option>
             <option value="50">50</option>
             <option value="60">60</option>
             <option value="70">70</option>
-          </select>
+          </select> */}
         </div>
 
         <div>
@@ -150,12 +150,8 @@ const CreateBiodata = () => {
 
         <div>
           <label className="block mb-1 font-medium">Occupation</label>
-          <select {...register("occupation", { required: true })} className="w-full border p-2 rounded">
-            <option value="">Select</option>
-            <option value="Student">Student</option>
-            <option value="Job">Job</option>
-            <option value="Housewife">Housewife</option>
-          </select>
+          <input {...register("occupation", { required: true })} className="w-full border p-2 rounded"/>
+             
         </div>
 
         <div>
@@ -210,21 +206,21 @@ const CreateBiodata = () => {
         </div>
         <div>
           <label className="block mb-1 font-medium">Expected Partner Height</label>
-          <select {...register("partnerHeight", { required: true })} className="w-full border p-2 rounded">
-            <option value="">Select</option>
+          <input {...register("partnerHeight", { required: true })} className="w-full border p-2 rounded"/>
+            {/* <option value="">Select</option>
             <option value="5'0">5'0</option>
             <option value="5'5">5'5</option>
-            <option value="6'0">6'0</option>
-          </select>
+            <option value="6'0">6'0</option> */}
+          {/* </select> */}
         </div>
         <div>
           <label className="block mb-1 font-medium">Expected Partner Weight</label>
-          <select {...register("partnerWeight", { required: true })} className="w-full border p-2 rounded">
-            <option value="">Select</option>
+          <input {...register("partnerWeight", { required: true })} className="w-full border p-2 rounded"/>
+            {/* <option value="">Select</option>
             <option value="50">50</option>
             <option value="60">60</option>
             <option value="70">70</option>
-          </select>
+          </select> */}
         </div>
 
         <div>

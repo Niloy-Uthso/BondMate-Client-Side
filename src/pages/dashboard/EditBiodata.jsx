@@ -85,23 +85,23 @@ const EditBiodata = () => {
         {/* Height */}
         <div>
           <label className="block mb-1 font-medium">Height</label>
-          <select {...register("height")} defaultValue={biodata.height} className="w-full border p-2 rounded">
-            <option value="">Select</option>
+          <input {...register("height")} defaultValue={biodata.height} className="w-full border p-2 rounded"/>
+            {/* <option value="">Select</option>
             <option value="5'0">5'0</option>
             <option value="5'5">5'5</option>
             <option value="6'0">6'0</option>
-          </select>
+          </select> */}
         </div>
 
         {/* Weight */}
         <div>
           <label className="block mb-1 font-medium">Weight</label>
-          <select {...register("weight")} defaultValue={biodata.weight} className="w-full border p-2 rounded">
-            <option value="">Select</option>
+          <input {...register("weight")} defaultValue={biodata.weight} className="w-full border p-2 rounded"/>
+            {/* <option value="">Select</option>
             <option value="50">50</option>
             <option value="60">60</option>
             <option value="70">70</option>
-          </select>
+          </select> */}
         </div>
 
         {/* Age */}
@@ -113,12 +113,12 @@ const EditBiodata = () => {
         {/* Occupation */}
         <div>
           <label className="block mb-1 font-medium">Occupation</label>
-          <select {...register("occupation")} defaultValue={biodata.occupation} className="w-full border p-2 rounded">
-            <option value="">Select</option>
+          <input {...register("occupation")} defaultValue={biodata.occupation} className="w-full border p-2 rounded"/>
+            {/* <option value="">Select</option>
             <option value="Student">Student</option>
             <option value="Job">Job</option>
             <option value="Housewife">Housewife</option>
-          </select>
+          </select> */}
         </div>
 
         {/* Race */}
@@ -180,22 +180,22 @@ const EditBiodata = () => {
 
         <div>
           <label className="block mb-1 font-medium">Expected Partner Height</label>
-          <select {...register("partnerHeight")} defaultValue={biodata.partnerHeight} className="w-full border p-2 rounded">
-            <option value="">Select</option>
+          <input {...register("partnerHeight")} defaultValue={biodata.partnerHeight} className="w-full border p-2 rounded"/>
+            {/* <option value="">Select</option>
             <option value="5'0">5'0</option>
             <option value="5'5">5'5</option>
             <option value="6'0">6'0</option>
-          </select>
+          </select> */}
         </div>
 
         <div>
           <label className="block mb-1 font-medium">Expected Partner Weight</label>
-          <select {...register("partnerWeight")} defaultValue={biodata.partnerWeight} className="w-full border p-2 rounded">
-            <option value="">Select</option>
+          <input {...register("partnerWeight")} defaultValue={biodata.partnerWeight} className="w-full border p-2 rounded"/>
+            {/* <option value="">Select</option>
             <option value="50">50</option>
             <option value="60">60</option>
             <option value="70">70</option>
-          </select>
+          </select> */}
         </div>
 
         <div>
