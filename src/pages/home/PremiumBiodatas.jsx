@@ -1,62 +1,68 @@
-// import { useState, useEffect } from "react";
-// import { Link } from "react-router";
-// import { FaUser } from "react-icons/fa";
-// import { useQuery } from '@tanstack/react-query';
-// import axios from "axios";
+ import React, { useEffect, useState } from "react";
+import { useNavigate } from "react-router";
+import useAxiosSecure from "../../hooks/useAxiosSecure";
+// import useAxiosSecure from "../hooks/useAxiosSecure";
 
-// const PremiumBiodatas = () => {
-//   const [sortOrder, setSortOrder] = useState("asc");
+const PremiumBiodatas = () => {
+  const axiosSecure = useAxiosSecure();
+  const navigate = useNavigate();
 
-//   const { data: biodatas = [], isLoading } = useQuery({
-//     queryKey: ['premium-biodatas', sortOrder],
-//     queryFn: async () => {
-//       const res = await axios.get(`/api/biodatas/premium?sort=${sortOrder}`);
-//       return res.data;
-//     }
-//   });
+  const [premiumBiodatas, setPremiumBiodatas] = useState([]);
+  const [sortOrder, setSortOrder] = useState("asc");
 
-//   const handleSortChange = (e) => {
-//     setSortOrder(e.target.value);
-//   };
+  useEffect(() => {
+    const fetchPremium = async () => {
+      try {
+        const res = await axiosSecure.get(`/premium-biodatas?sort=${sortOrder}`);
+        setPremiumBiodatas(res.data);
+      } catch (err) {
+        console.error(err);
+      }
+    };
 
-//   if (isLoading) return <div className="text-center py-10">Loading biodatas...</div>;
+    fetchPremium();
+  }, [sortOrder, axiosSecure]);
 
-//   return (
-//     <section className="max-w-7xl mx-auto px-6 py-12">
-//       <div className="flex flex-col md:flex-row justify-between items-center mb-6">
-//         <h2 className="text-2xl font-bold text-gray-800">Premium Members</h2>
-//         <select
-//           value={sortOrder}
-//           onChange={handleSortChange}
-//           className="mt-4 md:mt-0 border border-gray-300 px-4 py-2 rounded-md"
-//         >
-//           <option value="asc">Sort by Age: Low to High</option>
-//           <option value="desc">Sort by Age: High to Low</option>
-//         </select>
-//       </div>
+  return (
+    <div className="my-10 px-4">
+      <div className="flex justify-between items-center mb-4">
+        <h2 className="text-2xl font-bold text-red-600">Premium Members</h2>
 
-//       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-//         {biodatas.slice(0, 6).map((biodata) => (
-//           <div key={biodata._id} className="border rounded-lg shadow p-5 bg-white">
-//             <img 
-//               src={biodata.image || "/default-avatar.png"} 
-//               alt="profile" 
-//               className="w-full h-48 object-cover rounded-md mb-4" 
-//             />
-//             <h3 className="text-lg font-semibold">{biodata.biodataType} | ID: {biodata.biodataId}</h3>
-//             <p className="text-sm text-gray-600">Division: {biodata.permanentDivision}</p>
-//             <p className="text-sm text-gray-600">Age: {biodata.age}</p>
-//             <p className="text-sm text-gray-600 mb-3">Occupation: {biodata.occupation}</p>
-//             <Link to={`/biodata/${biodata._id}`}>
-//               <button className="w-full bg-red-600 text-white py-2 rounded hover:bg-red-700 transition">
-//                 View Profile
-//               </button>
-//             </Link>
-//           </div>
-//         ))}
-//       </div>
-//     </section>
-//   );
-// };
+        <select
+          value={sortOrder}
+          onChange={(e) => setSortOrder(e.target.value)}
+          className="border p-2 rounded"
+        >
+          <option value="asc">Age: Ascending</option>
+          <option value="desc">Age: Descending</option>
+        </select>
+      </div>
 
-// export default PremiumBiodatas;
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+        {premiumBiodatas.map((bio) => (
+          <div key={bio._id} className="border p-4 rounded shadow">
+            <img
+              src={bio.image}
+              alt={bio.name}
+              className="w-32 h-32 mx-auto rounded-full object-cover"
+            />
+            <h3 className="text-lg font-semibold mt-2 text-center">{bio.name}</h3>
+            <p><strong>ID:</strong> {bio.biodataId}</p>
+            <p><strong>Type:</strong> {bio.biodataType}</p>
+            <p><strong>Division:</strong> {bio.permanentDivision}</p>
+            <p><strong>Age:</strong> {bio.age}</p>
+            <p><strong>Occupation:</strong> {bio.occupation}</p>
+            <button
+              onClick={() => navigate(`/biodata-details/${bio._id}`)}
+              className="mt-4 block bg-red-600 text-white w-full py-2 rounded hover:bg-red-700"
+            >
+              View Profile
+            </button>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+export default PremiumBiodatas;

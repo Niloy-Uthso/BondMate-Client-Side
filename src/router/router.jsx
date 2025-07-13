@@ -23,6 +23,7 @@ import ApprovedPremium from "../pages/dashboard/ApprovedPremium";
 import ApprovedContactRequest from "../pages/dashboard/ApprovedContactRequest";
 import AdminRoute from "../routes/AdminRoute";
 import NormalUserRoute from "../routes/NormalUserRoute";
+import GotMarried from "../pages/dashboard/GotMarried";
 
 
 
@@ -46,6 +47,7 @@ export const router = createBrowserRouter([
         path: "/biodata-details/:id",
         element: <PrivateRoutes> <BiodataDetails></BiodataDetails></PrivateRoutes>,
       },
+      
 
       {
         path: "/checkout/:biodataId",
@@ -72,6 +74,11 @@ export const router = createBrowserRouter([
           {
             path: "edit",
             element: <NormalUserRoute><EditBiodata></EditBiodata></NormalUserRoute>
+          },
+          {
+           path: "success",
+           element :<NormalUserRoute><GotMarried></GotMarried></NormalUserRoute>
+
           },
           {
             path: "view",

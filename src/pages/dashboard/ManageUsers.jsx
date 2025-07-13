@@ -66,7 +66,7 @@ const ManageUsers = () => {
       // ✅ 2) Remove from premiumrequest collection
       await axiosSecure.delete(`/premium-requests/${email}`);
 
-      Swal.fire("User biodata upgraded to premium.", "success");
+      Swal.fire("User biodata upgraded to premium,", "Successully!!!");
 
       fetchUsers();
     } catch {

@@ -58,6 +58,9 @@ const DashboardLayout = () => {
               <Link to="/dashboard/create" className="block hover:bg-red-700 px-3 py-2 rounded">
                 Create Biodata
               </Link>
+                <Link to="/dashboard/success" className="block hover:bg-red-700 px-3 py-2 rounded">
+                Success Story
+              </Link>
               <Link to="/dashboard/edit" className="block hover:bg-red-700 px-3 py-2 rounded">
                 Edit Biodata
               </Link>
