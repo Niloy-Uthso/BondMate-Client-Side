@@ -10,8 +10,8 @@ const Login = () => {
   const { signinUser } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
-  const from = location.state?.from?.pathname || "/";
-
+  const from = location.state?.from || "/";
+  console.log(location.state?.from?.pathname)
   const [showPassword, setShowPassword] = useState(false);
 
   const {
@@ -22,8 +22,13 @@ const Login = () => {
 
   const onSubmit = async (data) => {
     try {
-      await signinUser(data.email, data.password);
-      navigate(from, { replace: true }); // Redirect based on previous location or home
+      await signinUser(data.email, data.password)
+      .then(res=>{
+        console.log(res)
+         navigate(from); // Redirect based on previous location or home
+      })
+      .catch(err => console.log(err))
+     
     } catch (err) {
       console.error(err.message);
       toast.error("Login failed. Please check credentials.")

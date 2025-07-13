@@ -1,77 +1,83 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
+import { useQuery } from "@tanstack/react-query";
 import useAxiosSecure from "../../hooks/useAxiosSecure";
+import { PieChart, Pie, Cell, Tooltip, Legend, ResponsiveContainer } from "recharts";
+
+const COLORS = ["#0088FE", "#00C49F", "#FFBB28", "#FF8042"];
 
 const AdminDashboard = () => {
   const axiosSecure = useAxiosSecure();
-  const [counts, setCounts] = useState({
-    totalBiodata: 0,
-    maleBiodata: 0,
-    femaleBiodata: 0,
-    premiumBiodata: 0,
-    totalRevenue: 0,
+
+  const { data: counts = {}, isLoading } = useQuery({
+    queryKey: ["adminStats"],
+    queryFn: async () => {
+      const res = await axiosSecure.get("/admin-dashboard-stats");
+      return res.data;
+    },
   });
 
-  useEffect(() => {
-    const fetchDashboardData = async () => {
-      try {
-        // Get all biodatas
-        const biodataRes = await axiosSecure.get("/biodatas");
-        const biodatas = biodataRes.data;
+  if (isLoading) return <p>Loading...</p>;
 
-        const totalBiodata = biodatas.length;
-        const maleBiodata = biodatas.filter(b => b.biodataType === "Male").length;
-        const femaleBiodata = biodatas.filter(b => b.biodataType === "Female").length;
-        const premiumBiodata = biodatas.filter(b => b.premiumRole === "yes").length;
-
-        // Get all contact requests
-        const contactReqRes = await axiosSecure.get("/contactrequests");
-        const totalRevenue = (contactReqRes.data.length) * 5;
-
-        setCounts({
-          totalBiodata,
-          maleBiodata,
-          femaleBiodata,
-          premiumBiodata,
-          totalRevenue,
-        });
-      } catch (error) {
-        console.error("Failed to load admin dashboard data:", error);
-      }
-    };
-
-    fetchDashboardData();
-  }, [axiosSecure]);
+  const pieData = [
+    { name: "Total Biodata", value: counts.totalBiodata },
+    { name: "Male Biodata", value: counts.maleBiodata },
+    { name: "Female Biodata", value: counts.femaleBiodata },
+    { name: "Premium Biodata", value: counts.premiumBiodata },
+  ];
 
   return (
-    <div className="p-6">
+    <div className="p-6 mt-12">
       <h2 className="text-2xl sm:text-3xl font-bold mb-6 text-red-600">
         Admin Dashboard Overview
       </h2>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        <div className="bg-white shadow-md p-6 rounded">
-          <h3 className="text-lg font-semibold mb-2">Total Biodata</h3>
-          <p className="text-3xl font-bold text-red-600">{counts.totalBiodata}</p>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {/* Cards */}
+        <div className="space-y-4">
+          <div className="bg-white shadow-md p-6 rounded">
+            <h3 className="text-lg font-semibold mb-2">Total Biodata</h3>
+            <p className="text-3xl font-bold text-red-600">{counts.totalBiodata}</p>
+          </div>
+          <div className="bg-white shadow-md p-6 rounded">
+            <h3 className="text-lg font-semibold mb-2">Male Biodata</h3>
+            <p className="text-3xl font-bold text-blue-600">{counts.maleBiodata}</p>
+          </div>
+          <div className="bg-white shadow-md p-6 rounded">
+            <h3 className="text-lg font-semibold mb-2">Female Biodata</h3>
+            <p className="text-3xl font-bold text-pink-600">{counts.femaleBiodata}</p>
+          </div>
+          <div className="bg-white shadow-md p-6 rounded">
+            <h3 className="text-lg font-semibold mb-2">Premium Biodata</h3>
+            <p className="text-3xl font-bold text-green-600">{counts.premiumBiodata}</p>
+          </div>
+          <div className="bg-white shadow-md p-6 rounded">
+            <h3 className="text-lg font-semibold mb-2">Total Revenue</h3>
+            <p className="text-3xl font-bold text-purple-600">${counts.totalRevenue}</p>
+          </div>
         </div>
 
-        <div className="bg-white shadow-md p-6 rounded">
-          <h3 className="text-lg font-semibold mb-2">Male Biodata</h3>
-          <p className="text-3xl font-bold text-blue-600">{counts.maleBiodata}</p>
-        </div>
-
-        <div className="bg-white shadow-md p-6 rounded">
-          <h3 className="text-lg font-semibold mb-2">Female Biodata</h3>
-          <p className="text-3xl font-bold text-pink-600">{counts.femaleBiodata}</p>
-        </div>
-
-        <div className="bg-white shadow-md p-6 rounded">
-          <h3 className="text-lg font-semibold mb-2">Premium Biodata</h3>
-          <p className="text-3xl font-bold text-green-600">{counts.premiumBiodata}</p>
-        </div>
-
-        <div className="bg-white shadow-md p-6 rounded">
-          <h3 className="text-lg font-semibold mb-2">Total Revenue</h3>
-          <p className="text-3xl font-bold text-purple-600">${counts.totalRevenue}</p>
+        {/* Pie Chart */}
+        <div className="bg-white shadow-md p-6 rounded flex items-center justify-center">
+          <ResponsiveContainer width="100%" height={400}>
+            <PieChart>
+              <Pie
+                data={pieData}
+                cx="50%"
+                cy="50%"
+                labelLine={false}
+                outerRadius={120}
+                fill="#8884d8"
+                dataKey="value"
+                label
+              >
+                {pieData.map((entry, index) => (
+                  <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+                ))}
+              </Pie>
+              <Tooltip />
+              <Legend />
+            </PieChart>
+          </ResponsiveContainer>
         </div>
       </div>
     </div>

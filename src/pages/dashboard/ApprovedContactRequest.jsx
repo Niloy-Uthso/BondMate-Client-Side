@@ -40,7 +40,7 @@ const ApprovedContactRequest = () => {
   };
 
   return (
-    <div className="p-6 overflow-x-auto">
+    <div className="p-6 overflow-x-auto mt-12">
       <h2 className="text-2xl sm:text-3xl font-bold mb-6 text-red-600">
         Approved Contact Requests
       </h2>

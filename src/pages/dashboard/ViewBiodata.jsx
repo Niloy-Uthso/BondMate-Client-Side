@@ -99,7 +99,7 @@ const ViewBiodata = () => {
 
   if (!biodata) {
     return (
-      <div className="p-6 max-w-2xl mx-auto bg-white rounded shadow text-center">
+      <div className="p-6 max-w-2xl mx-auto bg-white rounded shadow text-center mt-12">
         <h2 className="text-2xl font-semibold text-red-600 mb-4">No Biodata Found</h2>
         <p>You haven’t created a biodata yet. Please go to the "Create Biodata" section to create one.</p>
       </div>
@@ -107,7 +107,7 @@ const ViewBiodata = () => {
   }
 
   return (
-    <div className="p-6 max-w-4xl mx-auto bg-white shadow rounded">
+    <div className="p-6 max-w-4xl mx-auto bg-white shadow rounded mt-12">
       <h2 className="text-2xl font-semibold text-center mb-6 text-red-600">Your Biodata</h2>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">

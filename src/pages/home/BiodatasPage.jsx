@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import useAxiosSecure from "../../hooks/useAxiosSecure";
 import { useNavigate } from "react-router";
@@ -16,7 +16,8 @@ const BiodatasPage = () => {
     division: "",
   });
 
-  // Fetch biodatas using TanStack Query
+  const [searchId, setSearchId] = useState("");
+
   const { data: biodatas = [], isLoading, isError } = useQuery({
     queryKey: ["biodatas"],
     queryFn: async () => {
@@ -25,47 +26,48 @@ const BiodatasPage = () => {
     },
   });
 
-  // Apply filters
   const filtered = biodatas.filter((b) => {
     const minAgeMatch = filters.minAge ? b.age >= Number(filters.minAge) : true;
     const maxAgeMatch = filters.maxAge ? b.age <= Number(filters.maxAge) : true;
     const typeMatch = filters.type ? b.biodataType === filters.type : true;
     const divisionMatch = filters.division ? b.permanentDivision === filters.division : true;
-    return minAgeMatch && maxAgeMatch && typeMatch && divisionMatch;
+    const idMatch = searchId ? b.biodataId === Number(searchId) : true;
+
+    return minAgeMatch && maxAgeMatch && typeMatch && divisionMatch && idMatch;
   });
 
-  const handleInputChange = (e) => {
+  const handleFilterChange = (e) => {
     setFilters({ ...filters, [e.target.name]: e.target.value });
   };
 
   const handleViewProfile = (id) => {
     if (!user) {
-      navigate("/login");
+      navigate("/login" , { state: { from: location.pathname } });
     } else {
       navigate(`/biodata-details/${id}`);
     }
   };
 
-  console.log(isError)
   if (isLoading) return <p className="text-center mt-10">Loading biodatas...</p>;
-  if (isError) 
-    return 
-  <p className="text-center mt-10 text-red-600">Failed to load biodatas.</p>;
-  
-   
+  if (isError)
+    return (
+      <p className="text-center mt-10 text-red-600">Failed to load biodatas.</p>
+    );
 
   return (
     <div className="flex flex-col md:flex-row p-6 max-w-7xl mx-auto gap-6">
-      {/* Filter Section */}
+      {/* Filter Sidebar */}
       <div className="w-full md:w-1/4 bg-white p-4 rounded shadow">
-        <h3 className="text-xl font-semibold mb-4 text-red-600">Filter Biodatas</h3>
+        <h3 className="text-xl font-semibold mb-4 text-red-600">
+          Filter Biodatas
+        </h3>
 
         <div className="mb-3">
           <label className="block mb-1 font-medium">Min Age</label>
           <input
             type="number"
             name="minAge"
-            onChange={handleInputChange}
+            onChange={handleFilterChange}
             className="w-full border p-2 rounded"
           />
         </div>
@@ -75,7 +77,7 @@ const BiodatasPage = () => {
           <input
             type="number"
             name="maxAge"
-            onChange={handleInputChange}
+            onChange={handleFilterChange}
             className="w-full border p-2 rounded"
           />
         </div>
@@ -84,7 +86,7 @@ const BiodatasPage = () => {
           <label className="block mb-1 font-medium">Biodata Type</label>
           <select
             name="type"
-            onChange={handleInputChange}
+            onChange={handleFilterChange}
             className="w-full border p-2 rounded"
           >
             <option value="">All</option>
@@ -97,7 +99,7 @@ const BiodatasPage = () => {
           <label className="block mb-1 font-medium">Division</label>
           <select
             name="division"
-            onChange={handleInputChange}
+            onChange={handleFilterChange}
             className="w-full border p-2 rounded"
           >
             <option value="">All</option>
@@ -112,39 +114,53 @@ const BiodatasPage = () => {
         </div>
       </div>
 
-      {/* Biodata Cards Section */}
-      <div className="w-full md:w-3/4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {filtered.slice(0, 20).map((bio) => (
-          <div key={bio._id} className="bg-white p-4 rounded shadow text-center">
-            <img
-              src={bio.image}
-              alt={bio.name}
-              className="w-32 h-32 mx-auto object-cover rounded-full border mb-4"
-            />
-            <h4 className="text-lg font-semibold mb-1">{bio.name}</h4>
-            <p className="text-sm mb-1">
-              <strong>Biodata ID:</strong> {bio.biodataId}
-            </p>
-            <p className="text-sm mb-1">
-              <strong>Type:</strong> {bio.biodataType}
-            </p>
-            <p className="text-sm mb-1">
-              <strong>Division:</strong> {bio.permanentDivision}
-            </p>
-            <p className="text-sm mb-1">
-              <strong>Age:</strong> {bio.age}
-            </p>
-            <p className="text-sm mb-2">
-              <strong>Occupation:</strong> {bio.occupation}
-            </p>
-            <button
-              onClick={() => handleViewProfile(bio._id)}
-              className="bg-blue-600 text-white px-3 py-1 rounded hover:bg-blue-700 transition"
-            >
-              View Profile
-            </button>
-          </div>
-        ))}
+      {/* Right Side: Search + Biodatas */}
+      <div className="w-full md:w-3/4 flex flex-col">
+        {/* Search by ID on top */}
+        <div className="flex flex-col sm:flex-row sm:justify-end mb-4">
+          <input
+            type="number"
+            placeholder="Search by Biodata ID..."
+            value={searchId}
+            onChange={(e) => setSearchId(e.target.value)}
+            className="border p-2 rounded w-full sm:w-1/3"
+          />
+        </div>
+
+        {/* Biodatas */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {filtered.slice(0, 20).map((bio) => (
+            <div key={bio._id} className="bg-white p-4 rounded shadow text-center">
+              <img
+                src={bio.image}
+                alt={bio.name}
+                className="w-32 h-32 mx-auto object-cover rounded-full border mb-4"
+              />
+              <h4 className="text-lg font-semibold mb-1">{bio.name}</h4>
+              <p className="text-sm mb-1">
+                <strong>Biodata ID:</strong> {bio.biodataId}
+              </p>
+              <p className="text-sm mb-1">
+                <strong>Type:</strong> {bio.biodataType}
+              </p>
+              <p className="text-sm mb-1">
+                <strong>Division:</strong> {bio.permanentDivision}
+              </p>
+              <p className="text-sm mb-1">
+                <strong>Age:</strong> {bio.age}
+              </p>
+              <p className="text-sm mb-2">
+                <strong>Occupation:</strong> {bio.occupation}
+              </p>
+              <button
+                onClick={() => handleViewProfile(bio._id)}
+                className="bg-blue-600 text-white px-3 py-1 rounded hover:bg-blue-700 transition"
+              >
+                View Profile
+              </button>
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   );

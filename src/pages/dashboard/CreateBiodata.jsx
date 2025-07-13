@@ -83,7 +83,7 @@ const CreateBiodata = () => {
   if (hasBiodata) {
     // Biodata already exists — show message
     return (
-      <div className="p-6 max-w-4xl mx-auto bg-white rounded shadow text-center">
+      <div className="p-6 max-w-4xl mx-auto bg-white rounded shadow text-center mt-12">
         <h2 className="text-2xl font-semibold text-red-600 mb-4">You have already created your biodata!</h2>
         <p>If you want to make changes, please use the edit biodata section.</p>
       </div>

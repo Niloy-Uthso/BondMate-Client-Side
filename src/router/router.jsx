@@ -24,6 +24,7 @@ import ApprovedContactRequest from "../pages/dashboard/ApprovedContactRequest";
 import AdminRoute from "../routes/AdminRoute";
 import NormalUserRoute from "../routes/NormalUserRoute";
 import GotMarried from "../pages/dashboard/GotMarried";
+import AdminSuccessStories from "../pages/dashboard/AdminSuccessStories";
 
 
 
@@ -109,6 +110,10 @@ export const router = createBrowserRouter([
           {
             path:"approvedContactRequest",
             element: <AdminRoute><ApprovedContactRequest></ApprovedContactRequest></AdminRoute>
+          },
+          {
+            path: "adminsuccess",
+            element: <AdminRoute> <AdminSuccessStories></AdminSuccessStories> </AdminRoute>
           }
         ]
       },

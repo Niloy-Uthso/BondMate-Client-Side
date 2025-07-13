@@ -48,7 +48,7 @@ const EditBiodata = () => {
   if (!biodata) return <p className="text-center">Loading your biodata...</p>;
 
   return (
-    <div className="p-6 max-w-4xl mx-auto">
+    <div className="p-6 max-w-4xl mx-auto mt-12">
       <h2 className="text-2xl font-semibold text-center mb-6 text-red-600">
         Edit Your Biodata
       </h2>

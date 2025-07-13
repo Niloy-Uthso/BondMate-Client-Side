@@ -36,13 +36,13 @@ const BiodataDetails = () => {
           if (bio.email === user.email) {
             setIsOwner(true);
             setCanViewContact(true); // owner always can see
-            return;
+            // return;
           }
-
+     
           // If admin or premium
           if (userRole === "admin" || userPremiumRole === "yes") {
             setCanViewContact(true);
-            return;
+            // return;
           }
 
           // If user is in whoHasContactAccess

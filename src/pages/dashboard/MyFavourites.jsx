@@ -74,14 +74,14 @@ const navigate = useNavigate();
 
   if (favourites.length === 0) {
     return (
-      <p className="text-center mt-10 text-gray-600">
+      <p className="text-center mt-12 text-gray-600">
         No favourite biodatas added yet.
       </p>
     );
   }
 
   return (
-    <div className="p-6 overflow-x-auto">
+    <div className="p-6 overflow-x-auto mt-12">
       <h2 className="text-2xl font-bold mb-6 text-red-600">
         My Favourite Biodatas
       </h2>

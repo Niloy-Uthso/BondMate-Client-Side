@@ -1,11 +1,12 @@
 import React from 'react';
 import useAuth from '../hooks/useAuth';
-import { Navigate } from 'react-router';
+import { Navigate, useLocation } from 'react-router';
 import { ClipLoader } from 'react-spinners';
 
 const PrivateRoutes = ({children}) => {
     const {user,loading}= useAuth()
-
+  const location = useLocation();
+  console.log(location)
    if (loading) {
   return (
     <div className="h-screen flex justify-center items-center bg-black">
@@ -15,7 +16,8 @@ const PrivateRoutes = ({children}) => {
 }
 
     if(!user){
-       return  <Navigate to={"/login"}>   </Navigate>
+      console.log(location)
+       return  <Navigate to={"/login"} state={{ from: location.pathname }}  >   </Navigate>
     }
 
     return children
