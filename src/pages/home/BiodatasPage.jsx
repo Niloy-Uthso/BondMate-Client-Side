@@ -18,6 +18,10 @@ const BiodatasPage = () => {
 
   const [searchId, setSearchId] = useState("");
 
+  // 👉 Pagination state
+  const [currentPage, setCurrentPage] = useState(1);
+  const itemsPerPage = 6; // ✅ Change as needed
+
   const { data: biodatas = [], isLoading, isError } = useQuery({
     queryKey: ["biodatas"],
     queryFn: async () => {
@@ -32,19 +36,33 @@ const BiodatasPage = () => {
     const typeMatch = filters.type ? b.biodataType === filters.type : true;
     const divisionMatch = filters.division ? b.permanentDivision === filters.division : true;
     const idMatch = searchId ? b.biodataId === Number(searchId) : true;
-
     return minAgeMatch && maxAgeMatch && typeMatch && divisionMatch && idMatch;
   });
 
+  // ✅ Calculate total pages
+  const totalPages = Math.ceil(filtered.length / itemsPerPage);
+
+  // ✅ Slice items for current page
+  const startIndex = (currentPage - 1) * itemsPerPage;
+  const currentItems = filtered.slice(startIndex, startIndex + itemsPerPage);
+
   const handleFilterChange = (e) => {
     setFilters({ ...filters, [e.target.name]: e.target.value });
+    setCurrentPage(1); // Reset page on filter change
   };
 
   const handleViewProfile = (id) => {
     if (!user) {
-      navigate("/login" , { state: { from: location.pathname } });
+      navigate("/login", { state: { from: location.pathname } });
     } else {
       navigate(`/biodata-details/${id}`);
+    }
+  };
+
+  const handlePageChange = (page) => {
+    if (page >= 1 && page <= totalPages) {
+      setCurrentPage(page);
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
   };
 
@@ -122,14 +140,17 @@ const BiodatasPage = () => {
             type="number"
             placeholder="Search by Biodata ID..."
             value={searchId}
-            onChange={(e) => setSearchId(e.target.value)}
+            onChange={(e) => {
+              setSearchId(e.target.value);
+              setCurrentPage(1);
+            }}
             className="border p-2 rounded w-full sm:w-1/3"
           />
         </div>
 
         {/* Biodatas */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filtered.slice(0, 20).map((bio) => (
+          {currentItems.map((bio) => (
             <div key={bio._id} className="bg-white p-4 rounded shadow text-center">
               <img
                 src={bio.image}
@@ -161,6 +182,47 @@ const BiodatasPage = () => {
             </div>
           ))}
         </div>
+
+        {/* Pagination Controls */}
+        {totalPages > 1 && (
+          <div className="flex flex-wrap justify-center items-center gap-2 mt-8">
+            <button
+              onClick={() => handlePageChange(currentPage - 1)}
+              disabled={currentPage === 1}
+              className={`px-3 py-1 rounded ${
+                currentPage === 1 ? "bg-gray-300" : "bg-blue-600 text-white hover:bg-blue-700"
+              }`}
+            >
+              Prev
+            </button>
+
+            {[...Array(totalPages)].map((_, idx) => (
+              <button
+                key={idx}
+                onClick={() => handlePageChange(idx + 1)}
+                className={`px-3 py-1 rounded ${
+                  currentPage === idx + 1
+                    ? "bg-red-600 text-white"
+                    : "bg-gray-200 hover:bg-gray-300"
+                }`}
+              >
+                {idx + 1}
+              </button>
+            ))}
+
+            <button
+              onClick={() => handlePageChange(currentPage + 1)}
+              disabled={currentPage === totalPages}
+              className={`px-3 py-1 rounded ${
+                currentPage === totalPages
+                  ? "bg-gray-300"
+                  : "bg-blue-600 text-white hover:bg-blue-700"
+              }`}
+            >
+              Next
+            </button>
+          </div>
+        )}
       </div>
     </div>
   );

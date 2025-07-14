@@ -2,16 +2,25 @@ import React from 'react';
 import useAuth from '../../hooks/useAuth';
 import { useNavigate, useLocation } from 'react-router';
 import { FcGoogle } from 'react-icons/fc';
+import useAxiosSecure from "../../hooks/useAxiosSecure";
 
 const SocialLogin = () => {
   const { signInWithGoogle } = useAuth();
+  const axiosSecure = useAxiosSecure();
   const navigate = useNavigate();
   const location = useLocation();
   const from = location.state?.from?.pathname || "/";
 
   const handleGoogleSignIn = async () => {
     try {
-      await signInWithGoogle();
+      const result = await signInWithGoogle();
+      const user = result.user;
+
+      // ✅ Send only the email, just like normal register
+      await axiosSecure.post("/users", {
+        email: user.email,
+      });
+
       navigate(from, { replace: true });
     } catch (err) {
       console.error(err.message);

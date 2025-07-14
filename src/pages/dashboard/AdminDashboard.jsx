@@ -9,7 +9,8 @@ const COLORS = ["#0088FE", "#00C49F", "#FFBB28", "#FF8042"];
 const AdminDashboard = () => {
   const axiosSecure = useAxiosSecure();
 
-  const { data: counts = {}, isLoading } = useQuery({
+  // ✅ 1️⃣ Get counts for biodatas
+  const { data: counts = {}, isLoading: loadingStats } = useQuery({
     queryKey: ["adminStats"],
     queryFn: async () => {
       const res = await axiosSecure.get("/admin-dashboard-stats");
@@ -17,12 +18,21 @@ const AdminDashboard = () => {
     },
   });
 
-  if (isLoading)  {
-     return (
-    <div className="h-screen flex justify-center items-center bg-black">
-      <ClipLoader color="#ba1676" size={50} />
-    </div>
-  );
+  // ✅ 2️⃣ Get revenue separately — fresh every time
+  const { data: revenue = 0, isLoading: loadingRevenue } = useQuery({
+    queryKey: ["siteRevenue"],
+    queryFn: async () => {
+      const res = await axiosSecure.get("/revenue");
+      return res.data.revenue; // your backend should return { revenue: 100 }
+    },
+  });
+
+  if (loadingStats || loadingRevenue) {
+    return (
+      <div className="h-screen flex justify-center items-center bg-black">
+        <ClipLoader color="#ba1676" size={50} />
+      </div>
+    );
   }
 
   const pieData = [
@@ -59,7 +69,7 @@ const AdminDashboard = () => {
           </div>
           <div className="bg-white shadow-md p-6 rounded">
             <h3 className="text-lg font-semibold mb-2">Total Revenue</h3>
-            <p className="text-3xl font-bold text-purple-600">${counts.totalRevenue}</p>
+            <p className="text-3xl font-bold text-purple-600">${revenue}</p>
           </div>
         </div>
 

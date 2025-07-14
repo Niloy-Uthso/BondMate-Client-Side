@@ -90,7 +90,7 @@ const EditBiodata = () => {
           <input type="date" {...register("dob")} defaultValue={biodata.dob} className="w-full border p-2 rounded" />
         </div>
 
-        {/* Height */}
+        
         <div>
           <label className="block mb-1 font-medium">Height</label>
           <input {...register("height")} defaultValue={biodata.height} className="w-full border p-2 rounded"/>

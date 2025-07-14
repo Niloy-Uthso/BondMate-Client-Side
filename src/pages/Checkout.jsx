@@ -100,6 +100,10 @@ useEffect(() => {
   requestedbioname: biodata.name
 });
 
+await axiosSecure.patch("/revenue/increment", {
+    amount: 5
+  });
+
 await axiosSecure.patch(`/users/request-biodata/${user.email}`, {
   biodataId: biodata.biodataId,
 });
