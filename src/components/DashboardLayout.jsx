@@ -111,6 +111,21 @@ const DashboardLayout = () => {
         </div>
 
         <div className="p-4">
+
+          {
+            isAdmin ? (
+                  <div className="p-6 max-w-4xl mx-auto bg-white rounded shadow text-center mt-12">
+        <h2 className="text-2xl font-semibold text-red-600 mb-4">Welcome To Admin Dashboard!</h2>
+        <p>You are operating as an admin.</p>
+      </div>
+
+            ) : (
+              <div className="p-6 max-w-4xl mx-auto bg-white rounded shadow text-center mt-12">
+        <h2 className="text-2xl font-semibold text-red-600 mb-4">Welcome to User Dashboard!</h2>
+        {/* <p>If you want to make changes, please use the edit biodata section.</p> */}
+      </div>
+            )
+          }
           <Outlet />
         </div>
       </div>

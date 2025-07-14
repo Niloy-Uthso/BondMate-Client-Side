@@ -5,6 +5,7 @@ import useAxiosSecure from "../../hooks/useAxiosSecure";
 import toast from "react-hot-toast";
 import { useQueryClient } from "@tanstack/react-query";
 import Swal from "sweetalert2";
+import { ClipLoader } from "react-spinners";
 
 const CreateBiodata = () => {
   const { user } = useAuth();
@@ -77,7 +78,11 @@ const CreateBiodata = () => {
 
   if (hasBiodata === null) {
     // Still loading biodata status
-    return <p>Loading...</p>;
+   return (
+    <div className="h-screen flex justify-center items-center bg-black">
+      <ClipLoader color="#ba1676" size={50} />
+    </div>
+  );
   }
 
   if (hasBiodata) {

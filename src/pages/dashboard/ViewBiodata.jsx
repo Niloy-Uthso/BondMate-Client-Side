@@ -3,6 +3,7 @@ import useAxiosSecure from "../../hooks/useAxiosSecure";
 import useAuth from "../../hooks/useAuth";
 import Swal from "sweetalert2";
 import { useNavigate } from "react-router";
+import { ClipLoader } from "react-spinners";
 
 const ViewBiodata = () => {
   const { user } = useAuth();
@@ -95,7 +96,13 @@ const ViewBiodata = () => {
   };
 
   // UI States
-  if (loading) return <p className="text-center mt-10">Loading your biodata...</p>;
+  if (loading)  {
+     return (
+    <div className="h-screen flex justify-center items-center bg-black">
+      <ClipLoader color="#ba1676" size={50} />
+    </div>
+  );
+  }
 
   if (!biodata) {
     return (

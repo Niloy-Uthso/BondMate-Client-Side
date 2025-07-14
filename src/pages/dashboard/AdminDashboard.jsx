@@ -2,6 +2,7 @@ import React from "react";
 import { useQuery } from "@tanstack/react-query";
 import useAxiosSecure from "../../hooks/useAxiosSecure";
 import { PieChart, Pie, Cell, Tooltip, Legend, ResponsiveContainer } from "recharts";
+import { ClipLoader } from "react-spinners";
 
 const COLORS = ["#0088FE", "#00C49F", "#FFBB28", "#FF8042"];
 
@@ -16,7 +17,13 @@ const AdminDashboard = () => {
     },
   });
 
-  if (isLoading) return <p>Loading...</p>;
+  if (isLoading)  {
+     return (
+    <div className="h-screen flex justify-center items-center bg-black">
+      <ClipLoader color="#ba1676" size={50} />
+    </div>
+  );
+  }
 
   const pieData = [
     { name: "Total Biodata", value: counts.totalBiodata },

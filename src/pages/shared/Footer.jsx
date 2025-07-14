@@ -12,7 +12,7 @@ const Footer = () => {
           {/* Logo and Description */}
           <div>
             <Link to="/" className="flex items-center gap-2 font-bold text-xl text-red-600 mb-3">
-              <img src="/logo.png" alt="BondMate" className="h-8 w-8 object-cover" />
+              <img src="https://i.ibb.co/pv2LMGLX/Untitled-design.png" alt="BondMate" className="h-8 w-8 object-cover" />
               BondMate
             </Link>
             <p className="text-sm">
@@ -28,7 +28,7 @@ const Footer = () => {
               <li><Link to="/biodatas">Biodatas</Link></li>
               <li><Link to="/about">About Us</Link></li>
               <li><Link to="/contact">Contact Us</Link></li>
-              <li><Link to="/login">Login</Link></li>
+              {/* <li><Link to="/login">Login</Link></li> */}
             </ul>
           </div>
 
@@ -43,7 +43,7 @@ const Footer = () => {
             </ul>
           </div>
 
-          {/* Social Media */}
+          
           <div>
             <h4 className="text-lg font-semibold mb-3">Follow Us</h4>
             <div className="flex space-x-4 text-xl text-red-600">
@@ -54,7 +54,7 @@ const Footer = () => {
           </div>
         </div>
 
-        {/* Bottom line */}
+    
         <div className="text-center text-sm text-gray-500 border-t border-gray-300 pt-4">
           © {new Date().getFullYear()} BondMate. All rights reserved.
         </div>

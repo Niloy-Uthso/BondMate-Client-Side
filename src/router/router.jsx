@@ -25,6 +25,12 @@ import AdminRoute from "../routes/AdminRoute";
 import NormalUserRoute from "../routes/NormalUserRoute";
 import GotMarried from "../pages/dashboard/GotMarried";
 import AdminSuccessStories from "../pages/dashboard/AdminSuccessStories";
+import AboutUs from "../pages/AboutUs";
+import ContactUs from "../pages/ContactUs";
+import HelpCenter from "../pages/HelpCenter";
+import PrivacyPolicy from "../pages/PrivacyPolicy";
+import TermsAndConditions from "../pages/TermsAndConditions";
+import Faq from "../pages/Faq";
 
 
 
@@ -47,6 +53,30 @@ export const router = createBrowserRouter([
       {
         path: "/biodata-details/:id",
         element: <PrivateRoutes> <BiodataDetails></BiodataDetails></PrivateRoutes>,
+      },
+      {
+          path: "/about",
+          Component:AboutUs
+      },
+      {
+        path: "/contact",
+        Component: ContactUs
+      },
+      {
+        path:"/support",
+        Component:HelpCenter
+      },
+      {
+        path:"/privacy",
+        Component:PrivacyPolicy
+      },
+      {
+        path:"/terms",
+        Component:TermsAndConditions
+      },
+      {
+        path:"faq",
+        Component:Faq
       },
       
 

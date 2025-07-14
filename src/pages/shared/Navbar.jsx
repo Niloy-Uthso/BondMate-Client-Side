@@ -49,7 +49,7 @@ const Navbar = () => {
           
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2 font-bold text-xl text-red-600">
-            <img src="/logo.png" alt="BondMate" className="h-8 w-8 object-cover" />
+            <img src="https://i.ibb.co/pv2LMGLX/Untitled-design.png" alt="BondMate" className="h-8 w-8 object-cover" />
             BondMate
           </Link>
 

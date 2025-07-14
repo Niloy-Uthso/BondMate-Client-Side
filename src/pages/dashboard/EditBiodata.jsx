@@ -3,6 +3,7 @@ import { useForm } from "react-hook-form";
 import useAuth from "../../hooks/useAuth";
 import useAxiosSecure from "../../hooks/useAxiosSecure";
 import toast from "react-hot-toast";
+import { ClipLoader } from "react-spinners";
 
 const EditBiodata = () => {
   const { user ,loading} = useAuth();
@@ -24,7 +25,7 @@ const EditBiodata = () => {
       const res = await axiosSecure.get(`/biodata-by-email?email=${user.email}`);
       setBiodata(res.data);
     } catch (error) {
-      toast.error("Failed to load biodata");
+      // toast.error("Failed to load biodata");
     }
   };
 
@@ -45,7 +46,14 @@ const EditBiodata = () => {
     }
   };
 
-  if (!biodata) return <p className="text-center">Loading your biodata...</p>;
+  if (!biodata) {
+     return  (
+      <div className="p-6 max-w-4xl mx-auto bg-white rounded shadow text-center mt-12">
+        <h2 className="text-2xl font-semibold text-red-600 mb-4">You have not created your biodata!</h2>
+        <p>If you want to make your biodata, please use the create biodata section.</p>
+      </div>
+    );
+  }
 
   return (
     <div className="p-6 max-w-4xl mx-auto mt-12">
