@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Link, Outlet } from "react-router"; // Fix: useRouter not react-router
+import { Link, Outlet } from "react-router"; 
 import { FaBars, FaTimes } from "react-icons/fa";
 import useAuth from "../hooks/useAuth";
 import useAxiosSecure from "../hooks/useAxiosSecure";
@@ -25,7 +25,7 @@ const DashboardLayout = () => {
     setSidebarOpen(false);
   };
 
-  // common click handler for links
+  
   const handleNavLinkClick = () => {
     if (window.innerWidth < 768) {
       setSidebarOpen(false);
@@ -34,13 +34,13 @@ const DashboardLayout = () => {
 
   return (
     <div className="flex h-screen overflow-hidden">
-      {/* Sidebar */}
+      
       <aside
         className={`bg-red-600 text-white w-64 p-4 space-y-4 fixed md:static z-40 
         transform transition-transform duration-200 
         ${sidebarOpen ? "translate-x-0" : "-translate-x-full"} 
         md:translate-x-0
-        top-14 md:top-0 h-[calc(100%-3.5rem)] md:h-full`} // 👈 top-14 for sticky nav height
+        top-14 md:top-0 h-[calc(100%-3.5rem)] md:h-full`} 
       >
         <h2 className="text-2xl font-bold mb-6">
           {isAdmin ? "Admin" : "User Dashboard"}
@@ -56,10 +56,10 @@ const DashboardLayout = () => {
                 Manage Users
               </Link>
               <Link to="/dashboard/approvedPremium" onClick={handleNavLinkClick} className="block hover:bg-red-700 px-3 py-2 rounded">
-                Approved Premium
+                Approve Premium
               </Link>
               <Link to="/dashboard/approvedContactRequest" onClick={handleNavLinkClick} className="block hover:bg-red-700 px-3 py-2 rounded">
-                Approved Contact Request
+                Approve Contact Request
               </Link>
               <Link to="/dashboard/adminsuccess" onClick={handleNavLinkClick} className="block hover:bg-red-700 px-3 py-2 rounded">
                 Admin Success story
@@ -97,7 +97,7 @@ const DashboardLayout = () => {
         </nav>
       </aside>
 
-      {/* Main Content */}
+    
       <div className="flex-1 md:ml-64 bg-gray-50  min-h-screen overflow-y-auto">
         {/* Mobile Top Dashboard Navbar */}
         <div className="md:hidden p-4 bg-white border-b shadow-sm flex justify-between items-center fixed top-16 right-0 left-0 z-50 h-14">

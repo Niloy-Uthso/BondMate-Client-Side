@@ -29,7 +29,7 @@ const ApprovedContactRequest = () => {
         const res = await axiosSecure.patch(`/contactrequest/approve/${requestId}`);
         if (res.data.success) {
           Swal.fire("Approved!", "User now has contact access.", "success");
-          fetchRequests(); // Refresh list
+          fetchRequests();  
         } else {
           Swal.fire("Failed", "Something went wrong.", "error");
         }

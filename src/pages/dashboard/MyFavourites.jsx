@@ -12,7 +12,7 @@ const MyFavourites = () => {
   const [favourites, setFavourites] = useState([]);
   const [loading, setLoading] = useState(true);
 const navigate = useNavigate(); 
-  // Load favourites
+   
   useEffect(() => {
     const fetchFavourites = async () => {
       try {   

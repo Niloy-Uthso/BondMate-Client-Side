@@ -8,7 +8,7 @@ const ManageUsers = () => {
   const [premiumRequests, setPremiumRequests] = useState([]);
   const [searchTerm, setSearchTerm] = useState("");
 
-  // Load all users + biodata details + premium requests
+  
   const fetchUsers = async () => {
     try {
       const [usersRes, biodatasRes, premiumReqsRes] = await Promise.all([
@@ -22,7 +22,7 @@ const ManageUsers = () => {
 
       setPremiumRequests(premiumReqs);
 
-      // Merge user with biodata + mark if has requested premium
+       
       const merged = usersRes.data.map((user) => {
         const biodata = biodatas.find((b) => b.email === user.email);
         const hasRequested = premiumReqs.find((req) => req.email === user.email);
@@ -43,7 +43,7 @@ const ManageUsers = () => {
     fetchUsers();
   }, []);
 
-  // Make Admin
+   
   const handleMakeAdmin = async (email) => {
     try {
       await axiosSecure.patch(`/users/${email}/role`, { role: "admin" });
@@ -56,14 +56,14 @@ const ManageUsers = () => {
     }
   };
 
-  // Make Premium & remove request
+  
   const handleMakePremium = async (email) => {
     try {
-      // ✅ 1) Update premiumRole in both collections
+       
       await axiosSecure.patch(`/users/${email}/premium`, { premiumRole: "yes" });
       await axiosSecure.patch(`/biodatas/${email}/premium`, { premiumRole: "yes" });
 
-      // ✅ 2) Remove from premiumrequest collection
+       
       await axiosSecure.delete(`/premium-requests/${email}`);
 
       Swal.fire("User biodata upgraded to premium,", "Successully!!!");
@@ -74,7 +74,7 @@ const ManageUsers = () => {
     }
   };
 
-  // Filtered by search
+   
   const filteredUsers = users.filter((user) =>
     user.name.toLowerCase().includes(searchTerm.toLowerCase())
   );
@@ -85,7 +85,7 @@ const ManageUsers = () => {
         Manage Users
       </h2>
 
-      {/* Search */}
+       
       <input
         type="text"
         placeholder="Search by name..."
@@ -94,7 +94,7 @@ const ManageUsers = () => {
         onChange={(e) => setSearchTerm(e.target.value)}
       />
 
-      {/* Table */}
+       
       <table className="min-w-full border border-gray-300">
         <thead className="bg-gray-100">
           <tr>

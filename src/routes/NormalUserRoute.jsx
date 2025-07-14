@@ -16,7 +16,7 @@ const NormalUserRoute = ({ children }) => {
         try {
           const res = await axiosSecure.get(`/user-role?email=${user.email}`);
           if (res.data.role !== "admin") {
-            // role is NOT admin → normal user allowed
+            
             setIsNormalUser(true);
           }
         } catch (err) {

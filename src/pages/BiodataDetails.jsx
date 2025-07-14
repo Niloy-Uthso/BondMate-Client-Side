@@ -15,7 +15,7 @@ const BiodataDetails = () => {
   const [canViewContact, setCanViewContact] = useState(false);
   const [isOwner, setIsOwner] = useState(false);
 
-  // Fetch user role & premiumRole to determine if they can see contact info
+   
   useEffect(() => {
      setCanViewContact(false);
   setIsOwner(false);
@@ -32,25 +32,25 @@ const BiodataDetails = () => {
           const bio = bioRes.data;
           setBiodata(bio);
 
-          // If the user owns this biodata
+         
           if (bio.email === user.email) {
             setIsOwner(true);
-            setCanViewContact(true); // owner always can see
+            setCanViewContact(true);  
             // return;
           }
      
-          // If admin or premium
+           
           if (userRole === "admin" || userPremiumRole === "yes") {
             setCanViewContact(true);
             // return;
           }
 
-          // If user is in whoHasContactAccess
+           
           if (bio.whoHasContactAccess?.includes(user.email)) {
             setCanViewContact(true);
           }
 
-          // Get similar biodatas
+           
           const similarRes = await axiosSecure.get(
             `/similarbiodatas?type=${bio.biodataType}&exclude=${id}&limit=3`
           );
@@ -152,7 +152,7 @@ const BiodataDetails = () => {
         </div>
       )}
 
-      {/* Similar biodata section */}
+     
       <div className="mt-10">
         <h3 className="text-xl font-semibold mb-4">Similar Biodatas</h3>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">

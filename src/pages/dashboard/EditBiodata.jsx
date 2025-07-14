@@ -16,7 +16,7 @@ const EditBiodata = () => {
     formState: { errors },
   } = useForm();
 
-  // ✅ Fetch biodata once on mount
+  
   useEffect(() => {
   if (!user?.email || loading) return;
 
@@ -62,7 +62,7 @@ const EditBiodata = () => {
       </h2>
 
       <form onSubmit={handleSubmit(onSubmit)} className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {/* Gender */}
+        
         <div>
           <label className="block mb-1 font-medium">Biodata Type</label>
           <select {...register("biodataType")} defaultValue={biodata.biodataType} className="w-full border p-2 rounded">
@@ -72,19 +72,19 @@ const EditBiodata = () => {
           </select>
         </div>
 
-        {/* Name */}
+      
         <div>
           <label className="block mb-1 font-medium">Name</label>
           <input {...register("name")} defaultValue={biodata.name} className="w-full border p-2 rounded" />
         </div>
 
-        {/* Image */}
+        
         <div>
           <label className="block mb-1 font-medium">Profile Image URL</label>
           <input {...register("image")} defaultValue={biodata.image} className="w-full border p-2 rounded" />
         </div>
 
-        {/* DOB */}
+        
         <div>
           <label className="block mb-1 font-medium">Date of Birth</label>
           <input type="date" {...register("dob")} defaultValue={biodata.dob} className="w-full border p-2 rounded" />
@@ -101,7 +101,7 @@ const EditBiodata = () => {
           </select> */}
         </div>
 
-        {/* Weight */}
+      
         <div>
           <label className="block mb-1 font-medium">Weight</label>
           <input {...register("weight")} defaultValue={biodata.weight} className="w-full border p-2 rounded"/>
@@ -112,13 +112,13 @@ const EditBiodata = () => {
           </select> */}
         </div>
 
-        {/* Age */}
+        
         <div>
           <label className="block mb-1 font-medium">Age</label>
           <input type="number" {...register("age")} defaultValue={biodata.age} className="w-full border p-2 rounded" />
         </div>
 
-        {/* Occupation */}
+      
         <div>
           <label className="block mb-1 font-medium">Occupation</label>
           <input {...register("occupation")} defaultValue={biodata.occupation} className="w-full border p-2 rounded"/>
@@ -129,7 +129,7 @@ const EditBiodata = () => {
           </select> */}
         </div>
 
-        {/* Race */}
+      
         <div>
           <label className="block mb-1 font-medium">Race (Skin Color)</label>
           <select {...register("race")} defaultValue={biodata.race} className="w-full border p-2 rounded">
@@ -140,7 +140,7 @@ const EditBiodata = () => {
           </select>
         </div>
 
-        {/* Parents */}
+      
         <div>
           <label className="block mb-1 font-medium">Father's Name</label>
           <input {...register("fatherName")} defaultValue={biodata.fatherName} className="w-full border p-2 rounded" />
@@ -151,7 +151,7 @@ const EditBiodata = () => {
           <input {...register("motherName")} defaultValue={biodata.motherName} className="w-full border p-2 rounded" />
         </div>
 
-        {/* Division */}
+        
         <div>
           <label className="block mb-1 font-medium">Permanent Division</label>
           <select {...register("permanentDivision")} defaultValue={biodata.permanentDivision} className="w-full border p-2 rounded">
@@ -180,7 +180,7 @@ const EditBiodata = () => {
           </select>
         </div>
 
-        {/* Partner Preferences */}
+        
         <div>
           <label className="block mb-1 font-medium">Expected Partner Age</label>
           <input type="number" {...register("partnerAge")} defaultValue={biodata.partnerAge} className="w-full border p-2 rounded" />

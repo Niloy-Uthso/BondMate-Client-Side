@@ -30,15 +30,15 @@ const ContactUs = () => {
 
     try {
       const result = await emailjs.send(
-        "service_kl4icmu",  // ✅ Your Service ID
-        "template_hnu6bg6", // ✅ Your Template ID
+        "service_kl4icmu",   
+        "template_hnu6bg6",  
         {
           title: "Contact from BondMate Website",
           name: formData.name,
           email: formData.email,
           message: formData.message,
         },
-        "Iiyjrmb-ueGucPDl9" // ✅ Your Public Key
+        "Iiyjrmb-ueGucPDl9"  
       );
 
       console.log(result.text);

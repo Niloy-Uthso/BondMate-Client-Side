@@ -5,7 +5,7 @@ const Banner = () => {
     <div className="w-full bg-gradient-to-br from-[#ffe6e6] to-[#fff] py-16 md:py-24">
       <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
         
-        {/* Text Content */}
+        
         <div className="text-center md:text-left space-y-6">
           <h1 className="text-4xl md:text-5xl font-bold text-gray-800 leading-tight">
             Begin Your Journey to <span className="text-red-600">Forever</span>
@@ -20,7 +20,7 @@ const Banner = () => {
           </Link>
         </div>
 
-        {/* Image */}
+         
         <div className="flex justify-center md:justify-end">
           <img 
             src="https://i.ibb.co/5hVzyzDW/istockphoto-2168707868-612x612.webp" 

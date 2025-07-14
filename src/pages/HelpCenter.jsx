@@ -30,15 +30,15 @@ const HelpCenter = () => {
 
     try {
       const result = await emailjs.send(
-        "service_kl4icmu",  // ✅ Replace with your EmailJS service ID
-        "template_hnu6bg6", // ✅ Replace with your EmailJS template ID
+        "service_kl4icmu",   
+        "template_hnu6bg6",  
         {
           title: "Help Center Request",
           name: formData.name,
           email: formData.email,
-          message: formData.issue, // You can use same `message` variable
+          message: formData.issue,  
         },
-        "Iiyjrmb-ueGucPDl9" // ✅ Replace with your EmailJS public key
+        "Iiyjrmb-ueGucPDl9"  
       );
 
       console.log(result.text);

@@ -10,7 +10,7 @@ const MyContactRequest = () => {
   const [requests, setRequests] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  // Load requestedbio IDs + biodata details
+   
   useEffect(() => {
     const fetchRequests = async () => {
       try {
@@ -53,17 +53,17 @@ const MyContactRequest = () => {
 
     if (result.isConfirmed) {
       try {
-        // 1️⃣ Remove biodataId from requestedbio array
+         
         await axiosSecure.patch(`/users/${user.email}/requestedbio/remove`, {
           biodataId,
         });
 
-        // 2️⃣ Remove contact request entry
+         
         await axiosSecure.delete(
           `/contact-requests/user/${user.email}/biodata/${biodataId}`
         );
 
-        // 3️⃣ Update UI
+         
         setRequests((prev) =>
           prev.filter((req) => req.biodataId !== biodataId)
         );

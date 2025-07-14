@@ -12,9 +12,8 @@ const CreateBiodata = () => {
   const axiosSecure = useAxiosSecure();
   const queryClient = useQueryClient();
 
-  const [hasBiodata, setHasBiodata] = useState(null); // null: loading, false: no biodata, true: biodata exists
-
-  // Fetch if user already has biodata
+  const [hasBiodata, setHasBiodata] = useState(null);  
+ 
   useEffect(() => {
     if (!user?.email) return;
 
@@ -28,11 +27,11 @@ const CreateBiodata = () => {
         }
       } catch (error) {
         if (error.response && error.response.status === 404) {
-          setHasBiodata(false); // No biodata found
+          setHasBiodata(false);  
         } else {
           console.error("Error checking biodata:", error);
           // toast.error("Failed to check biodata status.");
-          setHasBiodata(false); // fallback to show form
+          setHasBiodata(false);  
         }
       }
     };
@@ -64,7 +63,7 @@ const CreateBiodata = () => {
   confirmButtonColor: "#3085d6",
 });
 
-        setHasBiodata(true); // Show message after creation
+        setHasBiodata(true);  
         queryClient.invalidateQueries({
           queryKey: ['biodata-status', user?.email],
         });
@@ -77,7 +76,7 @@ const CreateBiodata = () => {
   };
 
   if (hasBiodata === null) {
-    // Still loading biodata status
+     
    return (
     <div className="h-screen flex justify-center items-center bg-black">
       <ClipLoader color="#ba1676" size={50} />
@@ -86,7 +85,7 @@ const CreateBiodata = () => {
   }
 
   if (hasBiodata) {
-    // Biodata already exists — show message
+    
     return (
       <div className="p-6 max-w-4xl mx-auto bg-white rounded shadow text-center mt-12">
         <h2 className="text-2xl font-semibold text-red-600 mb-4">You have already created your biodata!</h2>
@@ -95,7 +94,7 @@ const CreateBiodata = () => {
     );
   }
 
-  // If no biodata, show the form
+   
   return (
     <div className="p-6 max-w-4xl mx-auto">
       <h2 className="text-2xl font-semibold text-center mb-6 text-red-600">
@@ -103,7 +102,7 @@ const CreateBiodata = () => {
       </h2>
 
       <form onSubmit={handleSubmit(onSubmit)} className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {/* Your form fields here, same as before */}
+        
       <div>
           <label className="block mb-1 font-medium">Biodata Type</label>
           <select {...register("biodataType", { required: true })} className="w-full border p-2 rounded">
@@ -236,7 +235,7 @@ const CreateBiodata = () => {
           <label className="block mb-1 font-medium">Mobile Number</label>
           <input {...register("mobile", { required: true })} className="w-full border p-2 rounded" />
         </div>
-        {/* Submit Button */}
+        
         <div className="col-span-1 md:col-span-2">
           <button
             type="submit"

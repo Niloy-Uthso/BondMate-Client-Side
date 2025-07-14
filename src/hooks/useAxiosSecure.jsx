@@ -72,7 +72,7 @@ const useAxiosSecure = () => {
     );
 
     return () => {
-      // Eject the interceptor when component unmounts
+      
       axiosSecure.interceptors.request.eject(interceptor);
     };
   }, [user]);

@@ -16,7 +16,7 @@ const SocialLogin = () => {
       const result = await signInWithGoogle();
       const user = result.user;
 
-      // ✅ Send only the email, just like normal register
+       
       await axiosSecure.post("/users", {
         email: user.email,
       });

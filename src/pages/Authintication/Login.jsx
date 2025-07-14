@@ -25,7 +25,7 @@ const Login = () => {
       await signinUser(data.email, data.password)
       .then(res=>{
         console.log(res)
-         navigate(from); // Redirect based on previous location or home
+         navigate(from); 
       })
       .catch(err => console.log(err))
      
@@ -42,7 +42,7 @@ const Login = () => {
         <h2 className="text-2xl font-bold text-center mb-6 text-red-600">Login to BondMate</h2>
 
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-          {/* Email */}
+          
           <div>
             <label className="block mb-1 font-medium">Email</label>
             <input
@@ -53,7 +53,7 @@ const Login = () => {
             {errors.email && <p className="text-red-500 text-sm mt-1">{errors.email.message}</p>}
           </div>
 
-          {/* Password with toggle */}
+        
           <div className="relative">
             <label className="block mb-1 font-medium">Password</label>
             <input
@@ -82,7 +82,7 @@ const Login = () => {
             )}
           </div>
 
-          {/* Submit */}
+        
           <button
             type="submit"
             className="w-full bg-red-600 text-white py-2 rounded hover:bg-red-700 transition"
@@ -92,7 +92,7 @@ const Login = () => {
         </form>
         <SocialLogin></SocialLogin>
 
-        {/* Redirect */}
+      
         <p className="text-sm text-center mt-4">
           Don't have an account?{" "}
           <Link to="/register" className="text-red-600 hover:underline">
@@ -100,7 +100,7 @@ const Login = () => {
           </Link>
         </p>
 
-        {/* Back to home */}
+      
         <p className="text-sm text-center mt-2">
           <Link to="/" className="text-gray-600 hover:underline">← Back to Home</Link>
         </p>

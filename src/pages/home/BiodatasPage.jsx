@@ -18,9 +18,9 @@ const BiodatasPage = () => {
 
   const [searchId, setSearchId] = useState("");
 
-  // 👉 Pagination state
+   
   const [currentPage, setCurrentPage] = useState(1);
-  const itemsPerPage = 6; // ✅ Change as needed
+  const itemsPerPage = 6;  
 
   const { data: biodatas = [], isLoading, isError } = useQuery({
     queryKey: ["biodatas"],
@@ -39,16 +39,16 @@ const BiodatasPage = () => {
     return minAgeMatch && maxAgeMatch && typeMatch && divisionMatch && idMatch;
   });
 
-  // ✅ Calculate total pages
+   
   const totalPages = Math.ceil(filtered.length / itemsPerPage);
 
-  // ✅ Slice items for current page
+  
   const startIndex = (currentPage - 1) * itemsPerPage;
   const currentItems = filtered.slice(startIndex, startIndex + itemsPerPage);
 
   const handleFilterChange = (e) => {
     setFilters({ ...filters, [e.target.name]: e.target.value });
-    setCurrentPage(1); // Reset page on filter change
+    setCurrentPage(1);  
   };
 
   const handleViewProfile = (id) => {
@@ -74,7 +74,7 @@ const BiodatasPage = () => {
 
   return (
     <div className="flex flex-col md:flex-row p-6 max-w-7xl mx-auto gap-6">
-      {/* Filter Sidebar */}
+ 
       <div className="w-full md:w-1/4 bg-white p-4 rounded shadow">
         <h3 className="text-xl font-semibold mb-4 text-red-600">
           Filter Biodatas
@@ -132,9 +132,9 @@ const BiodatasPage = () => {
         </div>
       </div>
 
-      {/* Right Side: Search + Biodatas */}
+       
       <div className="w-full md:w-3/4 flex flex-col">
-        {/* Search by ID on top */}
+        
         <div className="flex flex-col sm:flex-row sm:justify-end mb-4">
           <input
             type="number"
@@ -148,7 +148,7 @@ const BiodatasPage = () => {
           />
         </div>
 
-        {/* Biodatas */}
+        
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {currentItems.map((bio) => (
             <div key={bio._id} className="bg-white p-4 rounded shadow text-center">
@@ -183,7 +183,7 @@ const BiodatasPage = () => {
           ))}
         </div>
 
-        {/* Pagination Controls */}
+         
         {totalPages > 1 && (
           <div className="flex flex-wrap justify-center items-center gap-2 mt-8">
             <button

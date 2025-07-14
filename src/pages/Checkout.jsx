@@ -38,7 +38,7 @@ const [transactionId, setTransactionId] = useState("");
 useEffect(() => {
   const createPaymentIntent = async () => {
     const res = await axiosSecure.post("/create-payment-intent", {
-      price: 5, // USD
+      price: 5, 
     });
     // console.log(res)
     setClientSecret(res.data.clientSecret);
@@ -91,7 +91,7 @@ useEffect(() => {
       icon: "success",
     });
 
-    // TODO: Save contact request to DB here if needed.
+    
     await axiosSecure.post("/contact-requests", {
   biodataId: biodata.biodataId,
   userEmail: user.email,
@@ -125,7 +125,7 @@ await axiosSecure.patch(`/users/request-biodata/${user.email}`, {
         </h2>
 
         <form onSubmit={handleSubmit} className="space-y-5">
-          {/* Biodata ID */}
+          
           <div>
             <label className="block mb-1 font-medium text-sm sm:text-base">
               Biodata ID
@@ -138,7 +138,7 @@ await axiosSecure.patch(`/users/request-biodata/${user.email}`, {
             />
           </div>
 
-          {/* User Email */}
+           
           <div>
             <label className="block mb-1 font-medium text-sm sm:text-base">
               Your Email
@@ -151,7 +151,7 @@ await axiosSecure.patch(`/users/request-biodata/${user.email}`, {
             />
           </div>
 
-          {/* Card Element */}
+           
           <div>
             <label className="block mb-1 font-medium text-sm sm:text-base">
               Card Information
@@ -176,7 +176,7 @@ await axiosSecure.patch(`/users/request-biodata/${user.email}`, {
             </div>
           </div>
 
-          {/* Submit */}
+           
         <button
   disabled={!stripe || !clientSecret || processing}
   type="submit"

@@ -87,7 +87,7 @@ const ViewBiodata = () => {
         const res = await axiosSecure.delete(`/biodata/${biodata._id}`);
         if (res.data.deletedCount > 0) {
           Swal.fire("Deleted!", "Your biodata has been deleted.", "success");
-          setBiodata(null); // Clear UI after deletion
+          setBiodata(null);  
         }
       } catch (err) {
         Swal.fire("Failed", "Could not delete biodata.", "error");
@@ -95,7 +95,7 @@ const ViewBiodata = () => {
     }
   };
 
-  // UI States
+  
   if (loading)  {
      return (
     <div className="h-screen flex justify-center items-center bg-black">

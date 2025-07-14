@@ -21,11 +21,11 @@ const ApprovedPremium = () => {
 
   const handleMakePremium = async (email) => {
     try {
-      // ✅ 1) Update premiumRole in both collections
+       
       await axiosSecure.patch(`/users/${email}/premium`, { premiumRole: "yes" });
       await axiosSecure.patch(`/biodatas/${email}/premium`, { premiumRole: "yes" });
 
-      // ✅ 2) Remove request from premiumrequest collection
+       
       await axiosSecure.delete(`/premium-requests/${email}`);
 
       Swal.fire("Success!", "User biodata upgraded to premium.", "success");

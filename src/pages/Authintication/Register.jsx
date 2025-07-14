@@ -30,10 +30,10 @@ const Register = () => {
     const userCredential = await createUser(data.email, data.password);
     const user = userCredential.user;
 
-    // Update profile with name and photo
+  
     await updateProfile(user, {
       displayName: data.name,
-      photoURL: data.photo, // optional default
+      photoURL: data.photo, 
     });
          await  axiosSecure.post("/users", {
       email: user.email
@@ -54,7 +54,7 @@ const Register = () => {
         <h2 className="text-2xl font-bold text-center mb-6 text-red-600">Register for BondMate</h2>
 
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-          {/* Name */}
+           
           <div>
             <label className="block mb-1 font-medium">Name</label>
             <input
@@ -65,7 +65,7 @@ const Register = () => {
             {errors.name && <p className="text-red-500 text-sm mt-1">{errors.name.message}</p>}
           </div>
 
-          {/* Email */}
+          
           <div>
             <label className="block mb-1 font-medium">Email</label>
             <input
@@ -76,7 +76,7 @@ const Register = () => {
             {errors.email && <p className="text-red-500 text-sm mt-1">{errors.email.message}</p>}
           </div>
 
-          {/* Password with Eye Icon */}
+ 
           <div className="relative">
             <label className="block mb-1 font-medium">Password</label>
             <input
@@ -104,8 +104,7 @@ const Register = () => {
               <p className="text-red-500 text-sm mt-1">{errors.password.message}</p>
             )}
           </div>
-
-          {/* Photo URL */}
+ 
           <div>
             <label className="block mb-1 font-medium">Photo URL</label>
             <input
@@ -115,7 +114,7 @@ const Register = () => {
             />
           </div>
 
-          {/* Submit */}
+         
           <button
             type="submit"
             className="w-full bg-red-600 text-white py-2 rounded hover:bg-red-700 transition"
@@ -126,7 +125,7 @@ const Register = () => {
         <SocialLogin></SocialLogin>
 
 
-        {/* Redirect to login */}
+ 
         <p className="text-sm text-center mt-4">
           Already have an account?{" "}
           <Link to="/login" className="text-red-600 hover:underline">
@@ -134,7 +133,7 @@ const Register = () => {
           </Link>
         </p>
 
-        {/* Back to Home */}
+       
         <p className="text-sm text-center mt-2">
           <Link to="/" className="text-gray-600 hover:underline">← Back to Home</Link>
         </p>

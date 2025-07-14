@@ -6,10 +6,10 @@ const Footer = () => {
     <footer className="bg-gray-100 text-gray-700 pt-10 pb-6 border-t border-gray-200 mt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Top grid */}
+         
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
 
-          {/* Logo and Description */}
+          
           <div>
             <Link to="/" className="flex items-center gap-2 font-bold text-xl text-red-600 mb-3">
               <img src="https://i.ibb.co/pv2LMGLX/Untitled-design.png" alt="BondMate" className="h-8 w-8 object-cover" />
@@ -20,7 +20,7 @@ const Footer = () => {
             </p>
           </div>
 
-          {/* Quick Links */}
+          
           <div>
             <h4 className="text-lg font-semibold mb-3">Quick Links</h4>
             <ul className="space-y-2 text-sm">
@@ -32,7 +32,7 @@ const Footer = () => {
             </ul>
           </div>
 
-          {/* Resources */}
+          
           <div>
             <h4 className="text-lg font-semibold mb-3">Support</h4>
             <ul className="space-y-2 text-sm">

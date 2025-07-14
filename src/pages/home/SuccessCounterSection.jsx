@@ -18,7 +18,7 @@ const SuccessCounterSection = () => {
         totalBiodata: res.data.totalBiodata,
         maleBiodata: res.data.maleBiodata,
         femaleBiodata: res.data.femaleBiodata,
-        totalMarriages: res.data.totalRevenue, // If you use another field for marriages, replace here.
+        totalMarriages: res.data.totalRevenue,  
       });
     });
   }, [axiosSecure]);
@@ -51,7 +51,7 @@ const SuccessCounterSection = () => {
 
           <div className="bg-white rounded-lg shadow p-6 md:col-span-3">
             <h3 className="text-4xl font-bold text-green-600">
-              <CountUp end={stats.totalMarriages} duration={3} />
+              <CountUp end={35} duration={3} />
             </h3>
             <p className="mt-2 text-gray-600">Marriages Completed</p>
           </div>

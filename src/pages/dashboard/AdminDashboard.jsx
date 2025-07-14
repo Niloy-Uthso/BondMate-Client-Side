@@ -9,7 +9,7 @@ const COLORS = ["#0088FE", "#00C49F", "#FFBB28", "#FF8042"];
 const AdminDashboard = () => {
   const axiosSecure = useAxiosSecure();
 
-  // ✅ 1️⃣ Get counts for biodatas
+   
   const { data: counts = {}, isLoading: loadingStats } = useQuery({
     queryKey: ["adminStats"],
     queryFn: async () => {
@@ -18,12 +18,12 @@ const AdminDashboard = () => {
     },
   });
 
-  // ✅ 2️⃣ Get revenue separately — fresh every time
+   
   const { data: revenue = 0, isLoading: loadingRevenue } = useQuery({
     queryKey: ["siteRevenue"],
     queryFn: async () => {
       const res = await axiosSecure.get("/revenue");
-      return res.data.revenue; // your backend should return { revenue: 100 }
+      return res.data.revenue;  
     },
   });
 
@@ -49,7 +49,7 @@ const AdminDashboard = () => {
       </h2>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {/* Cards */}
+        
         <div className="space-y-4">
           <div className="bg-white shadow-md p-6 rounded">
             <h3 className="text-lg font-semibold mb-2">Total Biodata</h3>
@@ -73,7 +73,7 @@ const AdminDashboard = () => {
           </div>
         </div>
 
-        {/* Pie Chart */}
+       
         <div className="bg-white shadow-md p-6 rounded flex items-center justify-center">
           <ResponsiveContainer width="100%" height={400}>
             <PieChart>

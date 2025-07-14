@@ -56,7 +56,7 @@ const AdminSuccessStories = () => {
         </table>
       </div>
 
-      {/* MODAL */}
+      
       <Modal
         isOpen={!!selectedStory}
         onRequestClose={closeModal}
@@ -66,7 +66,7 @@ const AdminSuccessStories = () => {
       >
         {selectedStory && (
           <div>
-            {/* Close X button */}
+            
             <button
               onClick={closeModal}
               className="absolute top-3 right-3 text-gray-500 hover:text-gray-800 text-xl"
@@ -80,7 +80,7 @@ const AdminSuccessStories = () => {
               alt="Couple"
               className="w-32 h-24 md:h-32 object-cover rounded mb-4"
             />
-             {/* w-32 h-32 rounded-full object-cover border mb-4 */}
+             
             <h3 className="text-xl font-semibold mb-2">
               Biodata {selectedStory.selfBiodataId} & {selectedStory.partnerBiodataId}
             </h3>
