@@ -86,7 +86,7 @@ useEffect(() => {
   if (paymentIntent.status === "succeeded") {
     setTransactionId(paymentIntent.id);
     Swal.fire({
-      title: "Payment Successful",
+      title: "Payment of $5 Successful",
       text: "Your request is submitted for admin approval!",
       icon: "success",
     });
