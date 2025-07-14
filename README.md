@@ -1,12 +1,46 @@
-# React + Vite
+# BondMate 💍
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**BondMate** is a modern, full-stack matrimonial web application that helps people find meaningful connections and manage biodata profiles efficiently.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 🔗 Live Website
 
-## Expanding the ESLint configuration
+👉 [Visit BondMate Live](https://vermillion-buttercream-96884a.netlify.app/)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+---
+
+## 🛡️ Admin Access
+
+- **Admin Email:** `admin@bondmate.com`  
+- **Admin Password:** `Admin@123`  
+*(Replace with your actual credentials if different)*
+
+---
+
+## ✨ Key Features
+
+- ✅ **User Authentication** — Secure login & registration with email/password & Google social login.
+- ✅ **Role-Based Dashboard** — Separate dashboards for Admin and Normal Users with different permissions.
+- ✅ **Create & Edit Biodata** — Users can create, edit, and manage their personal biodata easily.
+- ✅ **Premium Biodata Upgrade** — Users can upgrade their biodata to premium status with payment integration.
+- ✅ **Stripe Payments** — Secure online payments for premium services and contact requests.
+- ✅ **Contact Requests** — Users can send contact requests to biodata profiles with admin approval.
+- ✅ **Admin Controls** — Admin can approve premium upgrades & contact requests, manage users, and view revenue.
+- ✅ **Success Stories** — Users can submit success stories; admins can manage and display them.
+- ✅ **Dynamic Dashboard Stats** — Real-time biodata stats, gender ratio, premium count, and site revenue.
+- ✅ **Fully Responsive Design** — Mobile-friendly UI with smooth navbar and footer navigation.
+- ✅ **Error Handling** — Custom 404 page for handling broken or invalid routes.
+
+---
+
+## ⚙️ Tech Stack
+
+- **Frontend:** React, React Router, Tailwind CSS, DaisyUI, React Hook Form, Axios, Recharts.
+- **Backend:** Node.js, Express.js, MongoDB, Firebase Admin SDK, Stripe.
+- **Deployment:** Netlify (Client) + Vercel (Server).
+
+---
+
+> 🚀 **Start your journey towards finding a perfect match with BondMate!**
+
