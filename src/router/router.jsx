@@ -31,6 +31,7 @@ import HelpCenter from "../pages/HelpCenter";
 import PrivacyPolicy from "../pages/PrivacyPolicy";
 import TermsAndConditions from "../pages/TermsAndConditions";
 import Faq from "../pages/Faq";
+import ErrorPage from "../pages/ErrorPage";
 
 
 
@@ -38,11 +39,13 @@ export const router = createBrowserRouter([
   {
     path: "/",
     Component: RootLayout,
+    errorElement:<ErrorPage></ErrorPage>,
     children: [
 
       {
         index: true,
         Component: Home
+        
       },
 
       {
@@ -157,6 +160,7 @@ export const router = createBrowserRouter([
 
     path: "/",
     Component: AuthLayout,
+    errorElement:<ErrorPage></ErrorPage>,
     children: [
       {
         path: "login",
