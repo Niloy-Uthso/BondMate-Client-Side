@@ -12,9 +12,9 @@
 
 ## 🛡️ Admin Access
 
-- **Admin Email:** `admin@bondmate.com`  
-- **Admin Password:** `Admin@123`  
-*(Replace with your actual credentials if different)*
+- **Admin Email:** `ad@min.com`  
+- **Admin Password:** `abcdefgH1`  
+  
 
 ---
 
