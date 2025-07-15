@@ -36,7 +36,7 @@
 
 ## ⚙️ Tech Stack
 
-- **Frontend:** React, React Router, Tailwind CSS, DaisyUI, React Hook Form, Axios, Recharts.
+- **Frontend:** React, React Router, Tailwind CSS,React Hook Form, Axios, Recharts.
 - **Backend:** Node.js, Express.js, MongoDB, Firebase Admin SDK, Stripe.
 - **Deployment:** Netlify (Client) + Vercel (Server).
 
