@@ -110,8 +110,8 @@ const Register = () => {
             <input
               type="url"
               {...register("photo")}
-              placeholder="Host your image and provide the URL"
-              className="w-full border px-4 py-2 rounded focus:outline-none focus:ring focus:ring-red-200"
+              placeholder="Host your image in imgbb or in any other site and provide the URL"
+              className="w-full border px-4 py-2 rounded focus:outline-none focus:ring focus:ring-red-200 placeholder:text-[11px]"
             />
           </div>
 
