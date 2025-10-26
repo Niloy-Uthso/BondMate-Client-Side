@@ -104,12 +104,13 @@ const Register = () => {
               <p className="text-red-500 text-sm mt-1">{errors.password.message}</p>
             )}
           </div>
- 
+ {/* change made */}
           <div>
             <label className="block mb-1 font-medium">Photo URL</label>
             <input
               type="url"
               {...register("photo")}
+              
               placeholder="Host your image in imgbb or in any other site and provide the URL"
               className="w-full border px-4 py-2 rounded focus:outline-none focus:ring focus:ring-red-200 placeholder:text-[11px]"
             />
