@@ -11,7 +11,7 @@ const Login = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const from = location.state?.from || "/";
-  console.log(location.state?.from?.pathname)
+  // console.log(location.state?.from?.pathname)
   const [showPassword, setShowPassword] = useState(false);
 
   const {
@@ -20,21 +20,17 @@ const Login = () => {
     formState: { errors },
   } = useForm();
 
-  const onSubmit = async (data) => {
-    try {
-      await signinUser(data.email, data.password)
-      .then(res=>{
-        console.log(res)
-         navigate(from); 
-      })
-      .catch(err => console.log(err))
-     
-    } catch (err) {
-      console.error(err.message);
-      toast.error("Login failed. Please check credentials.")
-    // alert("Login failed. Please check credentials.");
-    }
-  };
+const onSubmit = async (data) => {
+  try {
+    const res = await signinUser(data.email, data.password);
+    // console.log(res);
+    navigate(from);
+  } catch (err) {
+    console.error(err);
+    toast.error("Login failed. Please check credentials.");
+  }
+};
+
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-pink-50 to-white px-4">

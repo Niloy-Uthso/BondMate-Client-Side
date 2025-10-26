@@ -154,7 +154,7 @@ await axiosSecure.patch(`/users/request-biodata/${user.email}`, {
            
           <div>
             <label className="block mb-1 font-medium text-sm sm:text-base">
-              Card Information
+              Card Information(use test card 4242 4242 4242 4242)
             </label>
             <div className="border p-3 rounded">
               <CardElement
